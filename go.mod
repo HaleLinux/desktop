@@ -1,4 +1,4 @@
-module github.com/Hale-Linux/desktop
+module github.com/HaleLinux/desktop
 
 go 1.27
 
