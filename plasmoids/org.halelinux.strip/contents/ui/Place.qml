@@ -39,8 +39,9 @@ Item {
     readonly property real share: own ? wanted : settled
 
     // Status icons and widgets of others get a height that keeps them in one row.
-    width: upright ? parent?.width ?? 1 : Math.round(limit > 0 ? Math.min(share, limit) : share)
-    height: upright ? Math.round(limit > 0 ? limit : share) : own ? tall : 32
+    width: gathered ? row : upright ? parent?.width ?? 1 : Math.round(limit > 0 ? Math.min(share, limit) : share)
+    x: gathered ? Math.round(((parent?.width ?? 0) - row - 34) / 2) : 0
+    height: gathered ? icons.implicitHeight : upright ? Math.round(limit > 0 ? limit : share) : own ? tall : 32
     y: upright ? 0 : Math.round((tall - height) / 2)
     visible: modelData.status !== PlasmaCore.Types.HiddenStatus
 
@@ -69,35 +70,19 @@ Item {
             arrow.Layout.maximumHeight = 24;
         }
     }
-    // On a wide upright strip Plasma spreads the icons over the whole width, with the arrow below them. Here they
-    // stand together in rows of five, and the arrow behind them.
+    // On a wide upright strip Plasma spreads the icons over the whole width, with the arrow below them. Here the tray
+    // gets only the width of its icons, up to five in a row, and the arrow is drawn behind them. Nothing in Plasma's own
+    // grid is written: a value there would stay, and spoil the row after a change of the desktop.
     readonly property bool gathered: upright && !Hale.Look.slim && icons !== null && arrow !== null
-    readonly property int five: 34
+    readonly property int row: 34 * Math.max(1, Math.min(5, icons?.["count"] ?? 1))
     Binding {
-        target: place.icons
-        when: place.gathered
-        property: "cellWidth"
-        value: place.five
-    }
-    Binding {
-        target: place.icons
-        when: place.gathered
-        property: "implicitWidth"
-        value: place.five * Math.max(1, Math.min(5, place.icons?.["count"] ?? 1))
-    }
-    // Its place in the grid of Plasma: behind the icons or below them. Once set it has to be set for the
-    // other desktops as well.
-    function seat(): void {
-        const behind = !upright || gathered;
-        if (arrow && (upright || arrow.Layout.row !== 0)) {
-            arrow.Layout.row = behind ? 0 : 1;
-            arrow.Layout.column = behind ? 1 : 0;
-            arrow.Layout.fillWidth = !behind;
-            arrow.Layout.preferredWidth = behind ? 30 : -1;
+        target: place.arrow
+        property: "transform"
+        value: Translate {
+            x: place.gathered ? Math.round(place.row / 2) + 20 : 0
+            y: place.gathered ? Math.round((34 - (place.arrow?.height ?? 0)) / 2) - (place.arrow?.y ?? 0) : 0
         }
     }
-    onGatheredChanged: seat()
-    onArrowChanged: seat()
 
     Component.onCompleted: {
         attach();

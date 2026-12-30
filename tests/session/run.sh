@@ -35,7 +35,7 @@ qml=lib64/qt6/qml
 [[ -L $root/usr/lib64 ]] && qml=lib/qt6/qml
 lay() {
     [[ ! -d $1/lib64/qt6/qml ]] || { mkdir -p "$work/tree/$qml" && cp -r "$1/lib64/qt6/qml/." "$work/tree/$qml/"; }
-    for part in share lib libexec; do [[ ! -d $1/$part ]] || { mkdir -p "$work/tree/$part" && cp -r "$1/$part/." "$work/tree/$part/"; }; done
+    for part in bin share lib libexec; do [[ ! -d $1/$part ]] || { mkdir -p "$work/tree/$part" && cp -r "$1/$part/." "$work/tree/$part/"; }; done
 }
 mkdir -p "$work/tree" "$work/etc"
 for tree in "${trees[@]}"; do
