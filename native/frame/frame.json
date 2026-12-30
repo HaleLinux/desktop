@@ -1,0 +1,13 @@
+{
+    "KPlugin": {
+        "Description": "The window frame of the desktops of Hale",
+        "Description[tr]": "Hale masaüstlerinin pencere çerçevesi",
+        "EnabledByDefault": false,
+        "License": "GPL-3.0-or-later",
+        "Name": "Hale"
+    },
+    "org.kde.kdecoration3": {
+        "blur": false,
+        "recommendedBorderSize": "None"
+    }
+}

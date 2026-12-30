@@ -9,7 +9,7 @@ MODULE := $(OUT)/$(QMLDIR)/org/halelinux/desktop
 SHARE  := $(OUT)/share
 SKY    := $(SHARE)/plasma/wallpapers/org.halelinux.wallpaper/contents
 
-.PHONY: build check lint test session install clean
+.PHONY: build check lint test native session install clean
 
 build:
 	rm -rf $(OUT)
@@ -33,7 +33,7 @@ build:
 			$(SHARE)/plasma/look-and-feel/org.halelinux.$$mood.desktop/contents/plasmoidsetupscripts/org.kde.plasma.folder.js || exit 1; \
 	done
 
-check: build lint test session
+check: build lint test native session
 
 lint:
 	test -z "$$(gofmt -l cmd tools tests)" || { gofmt -d cmd tools tests; exit 1; }
@@ -45,6 +45,10 @@ test:
 	go test ./...
 	CGO_ENABLED=0 go build -o build/fake-session ./tests/fake-session
 	bash tests/qml.sh
+
+# The compiled part, for which the image is made with the headers of exactly its own Qt. A computer without them leaves it out, and says so.
+native:
+	$(MAKE) -C native check OUT=$(CURDIR)/build/native
 
 # A whole session of Plasma without a screen. Where it cannot be played, "make session" fails, because it was asked for, and
 # "make check" ends with a word about it.
