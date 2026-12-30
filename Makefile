@@ -50,7 +50,7 @@ test:
 # "make check" ends with a word about it.
 SESSION := bash tests/session/run.sh
 session: build
-	@status=0; $(SESSION) -s 1024x768 buttons seat grown keys panel helpers ground look month parts wallpaper || status=$$?; \
+	@status=0; $(SESSION) -s 1024x768 buttons seat grown keys panel helpers ground look month parts wallpaper styles styles-use styles-new || status=$$?; \
 	if [ $$status != 77 ] || [ -n "$(filter session,$(MAKECMDGOALS))" ]; then exit $$status; fi; \
 	echo "make check: the rest is fine, but the scenes in tests/session were NOT played. What a person sees and uses is NOT tested."
 
