@@ -14,6 +14,7 @@ Keywords[tr]=ayarlar;denetim masası;tercihler;wifi;ses;ekran;bluetooth;kontrol;
 StartupNotify=true
 SingleMainWindow=true
 OnlyShowIn=KDE;
+X-KDE-Shortcuts=Tools,Meta+I
 Actions=network;sound;display;
 
 [Desktop Action network]

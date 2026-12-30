@@ -73,6 +73,13 @@ The field with its ring, the side panel, the stream, the status icons and the st
 away: edit mode does not offer to remove them, and once after login `hale-strip.service` puts back a missing one.
 A desktop that somebody arranged without the strip is left alone.
 
+## Window frame and settings
+
+`native/` is C++ and becomes a part of the image of its own: the window frame `org.halelinux.frame`, which has the shape of each
+desktop, and `hale-settings`, KDE's pages in one window that is arranged like the desktop around it. Both have to fit exactly the Qt
+and KDE of the image, so `image/build/15-native.sh` compiles them against those packages; `make -C native check` does it wherever the
+headers are. The image leads everything that calls KDE's `systemsettings` to `hale-settings`. Their scenes are in `native/tests`.
+
 ## Building
 
 Needs Go 1.27, for the checks also Qt 6.12 and Plasma 6.8.

@@ -5,6 +5,7 @@ import QtQuick
 import org.halelinux.desktop as Hale
 import org.kde.coreaddons as KCoreAddons
 import org.kde.kcmutils as KCM
+import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.sessions as Sessions
 
 Item {
@@ -55,6 +56,16 @@ Item {
                     weight: Font.Bold
                     color: Hale.Look.blockInk
                     text: person.fullName.charAt(0).toUpperCase()
+                }
+                // the picture that was chosen while installing; without one the letter stays
+                Kirigami.ShadowedImage {
+                    anchors.fill: parent
+                    visible: status === Image.Ready
+                    source: person.faceIconUrl
+                    sourceSize: Qt.size(96, 96)
+                    fillMode: Image.PreserveAspectCrop
+                    radius: width / 2
+                    color: "transparent"
                 }
             }
             Hale.Copy {
