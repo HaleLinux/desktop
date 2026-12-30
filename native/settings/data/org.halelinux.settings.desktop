@@ -1,0 +1,32 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[tr]=Ayarlar
+GenericName=System Settings
+GenericName[tr]=Sistem ayarları
+Comment=Wi-Fi, sound, display, look and everything else you can set
+Comment[tr]=Wi-Fi, ses, ekran, görünüm ve ayarlanabilen her şey
+Exec=hale-settings
+Icon=org.halelinux.settings
+Categories=Qt;KDE;Settings;
+Keywords=settings;control panel;preferences;wifi;sound;display;bluetooth;
+Keywords[tr]=ayarlar;denetim masası;tercihler;wifi;ses;ekran;bluetooth;kontrol;
+StartupNotify=true
+SingleMainWindow=true
+OnlyShowIn=KDE;
+Actions=network;sound;display;
+
+[Desktop Action network]
+Name=Wi-Fi and network
+Name[tr]=Wi-Fi ve ağ
+Exec=hale-settings kcm_networkmanagement
+
+[Desktop Action sound]
+Name=Sound
+Name[tr]=Ses
+Exec=hale-settings kcm_pulseaudio
+
+[Desktop Action display]
+Name=Display
+Name[tr]=Ekran
+Exec=hale-settings kcm_kscreen
