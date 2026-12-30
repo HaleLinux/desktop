@@ -15,6 +15,10 @@ Button::Button(Type type, Frame *frame)
     , m_frame(frame)
 {
     DecoratedWindow *w = frame->window();
+    // What is drawn can be larger than what can be pressed.
+    for (auto signal : {&DecorationButton::hoveredChanged, &DecorationButton::pressedChanged}) {
+        connect(this, signal, frame, [this] { m_frame->update(place); });
+    }
     const auto follow = [this](bool now, auto signal) {
         setVisible(now);
         connect(m_frame->window(), signal, this, &Button::setVisible);

@@ -269,15 +269,22 @@ void Frame::arrange()
 QPainterPath Frame::outline() const
 {
     const BorderRadius r = corners();
-    const bool shaded = window()->isShaded();
     const QRectF all = QRectF(QPointF(), size());
-    const qreal bottomLeft = shaded ? r.topLeft() : r.bottomLeft(), bottomRight = shaded ? r.topRight() : r.bottomRight();
+    const bool shaded = window()->isShaded();
     QPainterPath path;
-    path.moveTo(all.left(), all.top() + r.topLeft());
-    path.arcTo(QRectF(all.left(), all.top(), 2 * r.topLeft(), 2 * r.topLeft()), 180, -90);
-    path.arcTo(QRectF(all.right() - 2 * r.topRight(), all.top(), 2 * r.topRight(), 2 * r.topRight()), 90, -90);
-    path.arcTo(QRectF(all.right() - 2 * bottomRight, all.bottom() - 2 * bottomRight, 2 * bottomRight, 2 * bottomRight), 0, -90);
-    path.arcTo(QRectF(all.left(), all.bottom() - 2 * bottomLeft, 2 * bottomLeft, 2 * bottomLeft), 270, -90);
+    const auto corner = [&path](QPointF at, qreal radius, QPointF inwards, qreal from) {
+        if (radius > 0) {
+            const QPointF middle = at + inwards * radius;
+            path.arcTo(QRectF(middle.x() - radius, middle.y() - radius, 2 * radius, 2 * radius), from, -90);
+        } else {
+            path.lineTo(at);
+        }
+    };
+    path.moveTo(all.left(), all.center().y());
+    corner(all.topLeft(), r.topLeft(), {1, 1}, 180);
+    corner(all.topRight(), r.topRight(), {-1, 1}, 90);
+    corner(all.bottomRight(), shaded ? r.topRight() : r.bottomRight(), {-1, -1}, 0);
+    corner(all.bottomLeft(), shaded ? r.topLeft() : r.bottomLeft(), {1, -1}, 270);
     path.closeSubpath();
     return path;
 }
@@ -300,8 +307,9 @@ void Frame::paint(QPainter *painter, const QRectF &area)
         QFont font = settings()->font();
         font.setWeight(QFont::Weight(std::max<int>(font.weight(), QFont::DemiBold)));
         const QFontMetricsF metrics(font, painter->device());
-        const qreal gap = 12;
-        QRectF room(m_titleFrom + (m_left.isEmpty() ? gap : 2), line.top(), 0, line.height());
+        constexpr qreal gap = 12;
+        // Beside the icon of the program there is air already.
+        QRectF room(m_titleFrom + (!m_left.isEmpty() && m_left.last()->bare() ? 2 : gap), line.top(), 0, line.height());
         room.setRight(m_titleTo - gap);
         if (room.width() > 0) {
             const QString title = metrics.elidedText(window()->caption(), Qt::ElideRight, room.width());
