@@ -13,7 +13,7 @@ python3 -I tests/table.py settings
 
 missing=
 for name in ECM KDecoration3 KF6Auth KF6DBusAddons KF6KCMUtils KF6WindowSystem Qt6Quick Qt6QuickWidgets; do
-    ls -d /usr/{lib*,lib/*,share}/{cmake/,}"$name" > /dev/null 2>&1 || missing+=" $name"
+    [[ -n $(find /usr/lib*/cmake /usr/lib/*/cmake /usr/share/{cmake,ECM} -maxdepth 1 -name "$name" -print -quit 2> /dev/null) ]] || missing+=" $name"
 done
 for name in c++ cmake ninja; do command -v "$name" > /dev/null || missing+=" $name"; done
 if [[ $missing ]]; then

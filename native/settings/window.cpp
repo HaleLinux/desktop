@@ -10,6 +10,7 @@
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickWidget>
+#include <QScreen>
 #include <QShortcut>
 
 Window::Window()
@@ -52,7 +53,8 @@ Window::Window()
 
     const KConfigGroup state(KSharedConfig::openStateConfig(), QStringLiteral("Window"));
     setMinimumSize(720, 480);
-    resize(state.readEntry("Size", QSize(1080, 740)));
+    // With room for the title and the bars of the desktop, also on a small screen.
+    resize(state.readEntry("Size", QSize(1080, 740)).boundedTo(screen()->size() - QSize(60, 150)));
 }
 
 bool Window::go(const QString &where, const QStringList &arguments)

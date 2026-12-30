@@ -32,9 +32,8 @@
   {"id": "kcm_networkmanagement", "glyph": "wifi-80", "colour": "blue", "main": true, "tr": "Wi-Fi ve ağ", "en": "Wi-Fi and network", "atr": "Bağlantıların, şifreleri ve VPN", "aen": "Your connections, their passwords and VPN", "words": "kablosuz wireless vpn ethernet internet şifre"},
   {"id": "kcm_proxy", "glyph": "server", "colour": "grey", "tr": "Vekil sunucu", "en": "Proxy", "atr": "Okul ya da iş yeri isterse", "aen": "When a school or an office asks for it", "words": "proxy"}
  ]},
- {"id": "personal", "glyph": "brush", "colour": "violet", "tr": "Kişiselleştirme", "en": "Personalisation", "atr": "Görünüm, duvar kâğıdı, yazı tipleri", "aen": "Look, wallpaper, fonts", "pages": [
-  {"id": "center:look", "glyph": "palette", "colour": "violet", "main": true, "tr": "Görünüm", "en": "Look", "atr": "Tema, renkler, gece ya da gündüz", "aen": "Theme, colours, night or day", "words": "tema theme koyu dark açık light renk colour simge icon"},
-  {"id": "kcm_wallpaper", "glyph": "page-picture", "colour": "teal", "main": true, "tr": "Duvar kâğıdı", "en": "Wallpaper", "atr": "Arkada duran resim", "aen": "The picture behind everything", "words": "arka plan background resim"},
+ {"id": "personal", "glyph": "brush", "colour": "violet", "tr": "Kişiselleştirme", "en": "Personalisation", "atr": "Görünüm, duvar kağıdı, yazı tipleri", "aen": "Look, wallpaper, fonts", "pages": [
+  {"id": "center:look", "glyph": "palette", "colour": "violet", "main": true, "tr": "Görünüm", "en": "Look", "atr": "Tema, renkler ve duvar kağıdı", "aen": "Theme, colours and wallpaper", "words": "tema theme koyu dark açık light gece night gündüz day renk colour simge icon arka plan background resim"},
   {"id": "kcm_nighttime", "glyph": "day-night", "colour": "amber", "tr": "Gece ve gündüz", "en": "Night and day", "atr": "Gecenin ne zaman başladığı", "aen": "When the night begins", "words": "gün batımı sunset"},
   {"id": "kcm_fonts", "glyph": "text-cursor", "colour": "grey", "tr": "Yazı tipleri", "en": "Fonts", "atr": "Yazıların tipi ve boyu", "aen": "Which letters, and how large", "words": "yazı büyüklüğü text size"},
   {"id": "kcm_fontinst", "glyph": "plus", "colour": "grey", "tr": "Yazı tipi ekle", "en": "Add fonts", "atr": "Yüklü yazı tipleri ve yenileri", "aen": "The fonts you have, and new ones"},
@@ -81,7 +80,7 @@
 "often": ["center:look", "kcm_networkmanagement", "kcm_pulseaudio", "kcm_kscreen", "kcm_bluetooth", "center:updates"],
 "instead": {
  "kcm_lookandfeel": "center:look", "kcm_kwindecoration": "center:look", "kcm_icons": "center:look", "kcm_splashscreen": "center:look",
- "kcm_desktoptheme": "center:look", "kcm_style": "center:look", "kcm_colors": "center:look", "kcm_updates": "center:updates"
+ "kcm_desktoptheme": "center:look", "kcm_style": "center:look", "kcm_colors": "center:look", "kcm_wallpaper": "center:look", "kcm_updates": "center:updates"
 },
 "never": ["kcm_landingpage"]
 }
