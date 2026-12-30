@@ -10,6 +10,7 @@
 #include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickWidget>
+#include <QScreen>
 #include <QShortcut>
 
 Window::Window()
@@ -31,10 +32,13 @@ Window::Window()
 
     // Here and not in QML: they also have to work while the page has the keyboard.
     const auto key = [this](const QKeySequence &keys, const char *what) {
-        connect(new QShortcut(keys, this), &QShortcut::activated, this, [this, what] {
+        const auto shortcut = new QShortcut(keys, this);
+        const auto act = [this, what] {
             m_view->setFocus(Qt::ShortcutFocusReason);
             QMetaObject::invokeMethod(m_view->rootObject(), what);
-        });
+        };
+        connect(shortcut, &QShortcut::activated, this, act);
+        connect(shortcut, &QShortcut::activatedAmbiguously, this, act); // some pages have a search of their own
     };
     connect(m_host, &Host::wantsAway, this, [this](bool back) {
         QMetaObject::invokeMethod(m_view->rootObject(), back ? "back" : "forward");
@@ -52,7 +56,8 @@ Window::Window()
 
     const KConfigGroup state(KSharedConfig::openStateConfig(), QStringLiteral("Window"));
     setMinimumSize(720, 480);
-    resize(state.readEntry("Size", QSize(1080, 740)));
+    // With room for the title and the bars of the desktop, also on a small screen.
+    resize(state.readEntry("Size", QSize(1080, 740)).boundedTo(screen()->size() - QSize(60, 150)));
 }
 
 bool Window::go(const QString &where, const QStringList &arguments)

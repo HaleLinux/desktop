@@ -11,7 +11,7 @@ Kirigami.SearchField {
     Accessible.name: placeholderText
     text: window.words
     autoAccept: false
-    focusSequence: "" // the window has it, for the time when the page has the keyboard
+    focusSequences: [] // the window has it, for the time when the page has the keyboard
     onTextEdited: window.words = text
     onAccepted: results.openFirst()
     Connections {

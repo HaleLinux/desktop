@@ -72,7 +72,7 @@ Item {
                         Layout.fillWidth: true
                         implicitHeight: 104
                         corner: 18
-                        ground: Kirigami.Theme.alternateBackgroundColor
+                        ground: Qt.alpha(Kirigami.Theme.textColor, .05)
                         padding: 16
                         onClicked: tan.window.go(modelData.id)
                         contentItem: ColumnLayout {

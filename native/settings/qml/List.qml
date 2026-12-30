@@ -38,7 +38,7 @@ QQC2.ScrollView {
             Layout.fillWidth: true
             implicitHeight: rows.implicitHeight
             radius: list.corner
-            color: list.cards ? "transparent" : Kirigami.Theme.alternateBackgroundColor
+            color: list.cards ? "transparent" : Qt.alpha(Kirigami.Theme.textColor, .05)
             ColumnLayout {
                 id: rows
                 width: parent.width
@@ -54,7 +54,7 @@ QQC2.ScrollView {
                         tile: list.tile
                         corner: list.corner
                         leftPadding: 14; rightPadding: 14
-                        ground: list.cards ? Kirigami.Theme.alternateBackgroundColor : "transparent"
+                        ground: list.cards ? Qt.alpha(Kirigami.Theme.textColor, .05) : "transparent"
                         onClicked: list.window.go(modelData.id)
                         Kirigami.Separator {
                             visible: !list.cards && parent.index > 0
