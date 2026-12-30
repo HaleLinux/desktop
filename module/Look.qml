@@ -53,11 +53,22 @@ Item {
     readonly property real textScale: design.scale
     readonly property real tracking: Tokens.type.headingTracking
 
+    // Which desktop this is, see Design.js. `line` is the first one of Hale.
+    readonly property string style: design.style
+    readonly property bool plain: style === "line"
+    // the strip stands on a side of the screen
+    readonly property bool upright: style === "tan"
+    // what lies over the wallpaper lets it through
+    readonly property bool glass: style === "ada" && strip.opacity < 1
+
     // What is small, what can be pressed, and a sheet: each a little rounder than the one before. A
-    // design without round corners has none anywhere.
-    readonly property int radius: design.radius
-    readonly property int soft: radius === 0 ? 0 : Math.max(radius, Math.min(12, radius + 5))
-    readonly property int round: radius === 0 ? 0 : Math.max(radius, Math.min(18, radius + 9))
+    // design without round corners has none anywhere. The radius of `line` is that of small things, that of
+    // the others the one of windows.
+    readonly property int radius: plain ? design.radius : Math.round(design.radius * 0.36)
+    readonly property int soft: !plain ? Math.round(design.radius * 0.64) : radius === 0 ? 0 : Math.max(radius, Math.min(12, radius + 5))
+    readonly property int round: !plain ? design.radius : radius === 0 ? 0 : Math.max(radius, Math.min(18, radius + 9))
+    // of buttons with words
+    readonly property int button: style === "ada" && design.radius > 0 ? 100 : soft
     readonly property int line: Tokens.line.rest
     readonly property int heavy: Tokens.line.focus
 
@@ -87,6 +98,9 @@ Item {
     readonly property var strip: design.strip
     // The strip says where it really stands, which can differ from what was wished.
     property bool above: strip.top
+    // an upright strip with drawings only
+    property bool slim: false
+    readonly property int tipEdge: upright ? (strip.right ? 6 : 5) : above ? 3 : 4
     readonly property int stripHeight: strip.height
     readonly property int placeHeight: Math.min(40, stripHeight - 12)
     readonly property int ringSize: Tokens.ring.smallSize
@@ -101,6 +115,11 @@ Item {
         const place = above ? "top" : "bottom", stop = day ? daySky[place] : nightTint ? nightTint[place] : mood.sky;
         return Design.clear(stop, [mood.text, mood.text2, mood.text3]);
     }
+    // The dark ground of the island and of its sign, the same by day and by night.
+    readonly property color darkGround: over(Tokens.moods.night.sky, Qt.rgba(0, 0, 0, 0.7))
+    readonly property color darkAccent: design.moods.night.accent
+    // how much of the screen an upright strip takes
+    property real rail: 0
     readonly property bool lineMarks: strip.marks === "line"
 
     // the mark of an open application, half way between it and the edge of the strip

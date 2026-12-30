@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [ { "Name": "Hale" } ],
+        "Category": "",
+        "Description": "The applications at the bottom of the screen",
+        "Description[tr]": "Ekranın altındaki uygulamalar",
+        "Id": "org.halelinux.dock",
+        "Name": "Hale dock",
+        "Name[tr]": "Hale uygulama çubuğu",
+        "Version": "1.0"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "NoDisplay": true,
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-ContainmentType": "Panel"
+}

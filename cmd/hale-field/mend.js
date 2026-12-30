@@ -61,16 +61,28 @@
             mended = true;
         }
     }
+    // Where it can stand depends on the desktop of the person: the first place is the usual one.
+    const look = ConfigFile("halerc", "Look");
+    const style = String(look ? look.readEntry("Style") : "");
+    const [places, height] = { tan: [["left", "right"], 244], ada: [["top"], 40], pano: [["bottom", "top"], 52] }[style] ?? [["bottom", "top"], 56];
     for (const strip of strips) {
-        // everything on it lies in a row
-        if (strip.location !== "bottom" && strip.location !== "top") {
-            strip.location = "bottom";
+        if (!places.includes(strip.location)) {
+            strip.location = places[0];
+            strip.height = height;
             mended = true;
         }
         if (strip.height < 40) {
-            strip.height = 56;
+            strip.height = height;
             mended = true;
         }
+    }
+    const docks = panels().filter(panel => panel.type === "org.halelinux.dock");
+    if (style === "ada" && docks.length === 0) {
+        loadTemplate("org.halelinux.dock.layout");
+        mended = true;
+    } else if (style !== "ada" && docks.length > 0) {
+        docks.forEach(dock => dock.remove());
+        mended = true;
     }
     print(mended ? "mended" : "whole");
 })();

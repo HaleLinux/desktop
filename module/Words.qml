@@ -80,6 +80,35 @@ QtObject {
     readonly property string toMemo: say("Ona dön", "Go to it")
     readonly property string nothing: say("Bu adla bir uygulama ya da dosya yok.", "No app or file has this name.")
 
+    // the desktops of 1.0
+    readonly property string whatNow: say("Ne yapalım?", "What’s next?")
+    readonly property string works: say("İşler", "Work")
+    readonly property string newWork: say("Yeni iş", "New work")
+    readonly property string closeWork: say("Bu işi kapat, pencereleri öncekine gitsin", "Close this one and move its windows to the one before")
+    readonly property string apps: say("Uygulamalar", "Apps")
+    readonly property string start: say("Başlat", "Start")
+    readonly property string searchHere: say("Ara ya da Memo’ya sor", "Search or ask Memo")
+    readonly property string searchAlone: say("Ara", "Search")
+    readonly property string recent: say("Son açtıkların", "Opened lately")
+    readonly property string go: say("Git", "Go")
+    readonly property string windowMenu: say("Pencere", "Window")
+    readonly property string home: say("Ev klasörü", "Home folder")
+    readonly property string documents: say("Belgeler", "Documents")
+    readonly property string downloads: say("İndirilenler", "Downloads")
+    readonly property string photos: say("Resimler", "Pictures")
+    readonly property string music: say("Müzik", "Music")
+    readonly property string videos: say("Videolar", "Videos")
+    readonly property string bin: say("Çöp kutusu", "Trash")
+    readonly property string desktopName: say("Masaüstü", "Desktop")
+    readonly property string maximize: say("Büyüt", "Maximize")
+    readonly property string dock: say("Uygulama çubuğu", "Dock")
+    readonly property string playing: say("Çalıyor", "Playing")
+    readonly property string pause: say("Duraklat", "Pause")
+    readonly property string play: say("Çal", "Play")
+    function windows(count: int): string {
+        return count === 0 ? say("boş", "empty") : turkish ? count + " pencere" : count === 1 ? "1 window" : count + " windows";
+    }
+
     // applications
     readonly property string newWindow: say("Yeni pencere", "New window")
     readonly property string keep: say("Çizgide tut", "Keep on the line")

@@ -107,19 +107,58 @@ PlasmoidItem {
         }
     }
 
-    fullRepresentation: Rest {
-        tasks: windows
-        room: root.room
-        // The sheet draws the same while it is on the screen.
-        opacity: (root.field?.rise ?? 0) > 0 ? 0 : 1
-        // It may open with a text, and before it rises both lie on each other.
-        wordless: (root.field?.wanted ?? false) && root.field?.typed !== ""
-        onActivated: {
-            root.prepare();
-            if (root.field && !root.field.wanted) {
-                root.field.pages.sought = true;
+    // somebody pressed what opens the field
+    function press(): void {
+        prepare();
+        if (field && !field.wanted) {
+            field.pages.sought = Hale.Look.plain;
+        }
+        toggle();
+    }
+    // for the dock
+    readonly property string place: Screen.name
+    onPlaceChanged: Hale.Fronts.tell(root, place, windows, () => root.press())
+    Component.onDestruction: Hale.Fronts.tell(root, "", null, null)
+
+    fullRepresentation: Hale.Front {
+        component: ({ line: line, tan: rail, ada: bar, pano: start })[Hale.Look.style]
+        Component {
+            id: line
+            Rest {
+                tasks: windows
+                room: root.room
+                // The sheet draws the same while it is on the screen.
+                opacity: (root.field?.rise ?? 0) > 0 ? 0 : 1
+                // It may open with a text, and before it rises both lie on each other.
+                wordless: (root.field?.wanted ?? false) && root.field?.typed !== ""
+                onActivated: root.press()
             }
-            root.toggle();
+        }
+        Component {
+            id: rail
+            RailFront {
+                tasks: windows
+                area: Plasmoid.containment.screenGeometry
+                open: root.field?.wanted ?? false
+                onActivated: root.press()
+            }
+        }
+        Component {
+            id: bar
+            BarFront {
+                tasks: windows
+                open: root.field?.wanted ?? false
+                onActivated: root.press()
+            }
+        }
+        Component {
+            id: start
+            StartFront {
+                tasks: windows
+                room: root.room
+                open: root.field?.wanted ?? false
+                onActivated: root.press()
+            }
         }
     }
 
@@ -128,7 +167,7 @@ PlasmoidItem {
         Field {
             applet: root
             tasks: windows
-            rest: root.fullRepresentationItem as Rest
+            rest: (root.fullRepresentationItem as Hale.Front)?.item as Rest
             area: Plasmoid.containment.screenGeometry
             bar: root.bar
         }

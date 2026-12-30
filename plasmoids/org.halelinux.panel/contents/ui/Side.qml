@@ -18,12 +18,17 @@ PlasmaCore.Dialog {
     property real rise: 0
 
     // what the strip asks a sheet
-    readonly property int stand: Hale.Sheet.Stand.Left
+    readonly property int stand: right ? Hale.Sheet.Stand.Right : Hale.Sheet.Stand.Left
+    readonly property bool beside: Hale.Look.upright
+    // where the other sheets of this desktop come from
+    readonly property bool right: beside ? Hale.Look.strip.right : !Hale.Look.plain
     readonly property real paperWidth: Math.round(Math.max(Math.min(Hale.Look.type(380), area.width - 48), Math.min(Hale.Look.type(600), area.width * 0.26)))
-    readonly property real lift: bar.height <= 0 ? 0
+    readonly property real lift: beside || bar.height <= 0 ? 0
         : Math.max(0, Math.min(64, Math.round(Hale.Look.above ? bar.y - area.y : area.y + area.height - bar.y - bar.height)))
     readonly property int apart: Hale.Look.apart
-    readonly property real room: Hale.Look.stripHeight + lift
+    readonly property real room: beside ? 0 : Hale.Look.stripHeight + lift
+    // what an upright strip takes from the side
+    readonly property real rail: beside ? bar.width : 0
     readonly property int shade: 32
 
     function open(): void {
@@ -70,7 +75,7 @@ PlasmaCore.Dialog {
     title: Hale.Words.talk
     color: "transparent"
     visible: false
-    x: area.x - Math.round(board.x)
+    x: (right ? area.x + area.width - rail - board.width : area.x + rail) - Math.round(board.x)
     y: area.y + (Hale.Look.above ? room : 0) - Math.round(board.y) + seat.push
 
     onVisibleChanged: if (!visible && wanted) {
@@ -119,13 +124,14 @@ PlasmaCore.Dialog {
         }
         Item {
             id: sheet
-            x: panel.apart - Math.round((1 - panel.rise) * board.width)
+            x: panel.right ? panel.shade + Math.round((1 - panel.rise) * board.width) : panel.apart - Math.round((1 - panel.rise) * board.width)
             y: panel.apart
             width: panel.paperWidth
             height: parent.height - 2 * panel.apart
 
             Hale.SheetPaper {
                 anchors.fill: parent
+                at: Qt.point(panel.x - panel.area.x + panel.shade, panel.y - panel.area.y + panel.apart)
             }
             Talk {
                 id: talk

@@ -4,7 +4,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import org.halelinux.desktop as Hale
 import org.kde.kcmutils as KCM
 
 FocusScope {
@@ -17,11 +16,13 @@ FocusScope {
     readonly property int year: Math.floor(page / 12)
     readonly property int index: page % 12
     readonly property int firstDay: Qt.locale().firstDayOfWeek % 7
-    readonly property var rows: Hale.Format.weeks(year, index, firstDay)
+    readonly property var rows: Format.weeks(year, index, firstDay)
+    // beside other things: without the large date
+    property bool small: false
     // how high it may become
     property real room: 1000
     // A row grows with large text as far as the screen has room for six of them.
-    readonly property int row: Math.max(Hale.Look.type(22), Math.min(Math.max(34, Hale.Look.type(34)),
+    readonly property int row: small ? Look.type(27) : Math.max(Look.type(22), Math.min(Math.max(34, Look.type(34)),
         Math.floor((room - 56 - title.height - weekday.height - turner.height - names.height - settings.implicitHeight) / 6)))
     signal leave
 
@@ -54,40 +55,42 @@ FocusScope {
         id: column
         width: parent.width
 
-        Hale.Heading {
+        Heading {
             id: title
+            visible: !month.small
             // the longest months in large type need all of the width
             width: parent.width
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: 20
             size: 44
-            text: Qt.locale().toString(month.now, Hale.Format.dayMonthPattern(Qt.locale().dateFormat(Locale.LongFormat)))
+            text: Qt.locale().toString(month.now, Format.dayMonthPattern(Qt.locale().dateFormat(Locale.LongFormat)))
         }
-        Hale.Copy {
+        Copy {
             id: weekday
+            visible: !month.small
             topPadding: 2
-            color: Hale.Look.text3
+            color: Look.text3
             text: Qt.locale().toString(month.now, "dddd")
         }
 
-        Item { width: 1; height: 26 }
+        Item { visible: !month.small; width: 1; height: 26 }
 
         Item {
             id: turner
             width: parent.width
-            height: Math.max(28, Hale.Look.type(28))
+            height: Math.max(28, Look.type(28))
 
-            Hale.Copy {
+            Copy {
                 anchors.verticalCenter: parent.verticalCenter
                 weight: Font.DemiBold
-                color: Hale.Look.text
+                color: Look.text
                 text: Qt.locale().standaloneMonthName(month.index, Locale.LongFormat) + " " + month.year
             }
             Row {
                 anchors { right: parent.right; rightMargin: -4; verticalCenter: parent.verticalCenter }
                 spacing: 4
-                PageTurn { name: "left"; label: Hale.Words.earlier; onTriggered: month.turn(-1) }
-                PageTurn { name: "right"; label: Hale.Words.later; onTriggered: month.turn(1) }
+                PageTurn { name: "left"; label: Words.earlier; onTriggered: month.turn(-1) }
+                PageTurn { name: "right"; label: Words.later; onTriggered: month.turn(1) }
             }
         }
 
@@ -97,12 +100,12 @@ FocusScope {
             id: names
             Repeater {
                 model: 7
-                delegate: Hale.Copy {
+                delegate: Copy {
                     required property int index
                     width: month.width / 7
                     horizontalAlignment: Text.AlignHCenter
-                    size: 13
-                    color: Hale.Look.text3
+                    size: month.small ? 12 : 13
+                    color: Look.text3
                     text: Qt.locale().standaloneDayName((month.firstDay + index) % 7, Locale.ShortFormat)
                 }
             }
@@ -138,15 +141,15 @@ FocusScope {
                                     anchors.centerIn: parent
                                     width: Math.min(day.width, day.height) - 2
                                     height: width
-                                    radius: Math.min(Hale.Look.soft, height / 2)
-                                    color: Hale.Look.block
+                                    radius: Math.min(Look.soft, height / 2)
+                                    color: Look.block
                                 }
-                                Hale.Copy {
+                                Copy {
                                     anchors.centerIn: parent
                                     visible: day.modelData > 0
-                                    size: 15
+                                    size: month.small ? 13 : 15
                                     weight: day.today ? Font.DemiBold : Font.Normal
-                                    color: day.today ? Hale.Look.blockInk : Hale.Look.text2
+                                    color: day.today ? Look.blockInk : Look.text2
                                     text: day.modelData
                                 }
                             }
@@ -156,24 +159,25 @@ FocusScope {
             }
         }
 
-        Item { width: 1; height: 14 }
+        Item { visible: !month.small; width: 1; height: 14 }
 
         Item {
+            visible: !month.small
             width: parent.width
             height: settings.implicitHeight
 
-            Hale.Push {
+            Push {
                 id: settings
-                text: Hale.Words.clockSettings
+                text: Words.clockSettings
                 onTriggered: {
                     month.leave();
                     KCM.KCMLauncher.openSystemSettings("kcm_clock");
                 }
             }
-            Hale.Push {
+            Push {
                 anchors.right: parent.right
                 visible: month.page !== month.thisPage
-                text: Hale.Words.toToday
+                text: Words.toToday
                 onTriggered: month.home()
             }
         }

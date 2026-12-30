@@ -40,7 +40,7 @@ Hale.Rolls {
             width: parent.width
             // the head of the sheet names it when it is the only one
             title: start.library.pinned.count > 0 ? Hale.Words.often : ""
-            visible: used.count > 0
+            visible: used.count > 0 && !lately.visible
             Flow {
                 width: parent.width
                 Repeater {
@@ -51,6 +51,27 @@ Hale.Rolls {
                         visible: index < across
                         source: start.library.often
                         library: start.library
+                        cursor: start.cursor
+                        onOpened: start.opened()
+                    }
+                }
+            }
+        }
+        Section {
+            id: lately
+            width: parent.width
+            title: Hale.Words.recent
+            visible: files.count > 0
+            Grid {
+                width: parent.width
+                columns: 2
+                Repeater {
+                    id: files
+                    model: start.library.recent
+                    delegate: Paper {
+                        visible: index < 4
+                        width: Math.floor(start.width / 2)
+                        source: start.library.recent
                         cursor: start.cursor
                         onOpened: start.opened()
                     }

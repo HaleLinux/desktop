@@ -107,12 +107,18 @@ function tint(given) {
     return colors(given, Object.assign({ top: "", middle: "", bottom: "" }, Tokens.sky.night));
 }
 
-function strip(given) {
+// The desktops of Hale. A file that says nothing means the first of them.
+const styles = ["line", "tan", "ada", "pano"];
+
+// In `tan` the strip stands on a side, in `ada` always at the top; width and floating count in `line` only.
+function strip(given, style) {
+    const line = style === "line";
     return {
-        top: given.position === "top",
-        compact: given.width === "compact",
-        floating: given.floating === true,
-        height: Math.round(number(given.height, 40, 96, 56)),
+        top: style === "ada" || style !== "tan" && given.position === "top",
+        right: style === "tan" && given.position === "right",
+        compact: line && given.width === "compact",
+        floating: line && given.floating === true,
+        height: style === "tan" ? 56 : Math.round(number(given.height, 40, 96, ({ line: 56, ada: 40, pano: 52 })[style])),
         opacity: number(given.opacity, 0.35, 1, 1),
         ground: given.ground === true,
         clock: one(given.clock, ["", "24h", "12h"]),
@@ -131,17 +137,19 @@ function read(json) {
     } catch (error) {
         given = {};
     }
+    const style = one(given.style, styles);
     const moods = object(given.moods), sky = object(given.sky), fonts = object(given.fonts), motion = object(given.motion);
     return {
+        style: style,
         moods: { night: mood(object(moods.night), Tokens.moods.night), day: mood(object(moods.day), Tokens.moods.day) },
         daySky: colors(object(sky.day), Tokens.sky.day),
         nightTint: tint(object(sky.night)),
         fonts: { heading: family(fonts.heading, Tokens.fonts.heading), text: family(fonts.text, Tokens.fonts.text), mono: family(fonts.mono, Tokens.fonts.mono) },
         scale: number(given.scale, 0.8, 2, 1),
-        radius: Math.round(number(given.radius, 0, 24, Tokens.radius)),
+        radius: Math.round(number(given.radius, 0, 28, Tokens.radius)),
         motion: { quick: number(motion.quick, 0, 1000, Tokens.motion.quick), normal: number(motion.normal, 0, 1000, Tokens.motion.normal),
             slow: number(motion.slow, 0, 2000, Tokens.motion.slow) },
-        strip: strip(object(given.strip))
+        strip: strip(object(given.strip), style)
     };
 }
 

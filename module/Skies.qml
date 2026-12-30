@@ -11,6 +11,17 @@ QtObject {
     id: heaven
 
     property var skies: []
+    // the picture that lies on a screen instead, by the name of the screen
+    property var pictures: ({})
+
+    function lay(place: string, file: url): void {
+        if (place !== "" && String(pictures[place] ?? "") !== String(file)) {
+            pictures = Object.assign({}, pictures, { [place]: file });
+        }
+    }
+    function picture(place: string): url {
+        return pictures[place] ?? "";
+    }
 
     function tell(from: QtObject, place: string, day: bool): void {
         const others = skies.filter(sky => sky.from !== from);

@@ -25,11 +25,11 @@ Rectangle {
     // the field without the applications, which are places of their own
     readonly property real reach: on ? on["marked"] ?? on.width : 0
 
-    visible: reach > 0 && reach < parent.width / 2
+    visible: reach > 0 && (Hale.Look.upright || reach < parent.width / 2)
     x: on ? on.Kirigami.ScenePosition.x - parent.Kirigami.ScenePosition.x : 0
-    y: Math.round((parent.height - height) / 2)
+    y: Hale.Look.upright ? on ? on.Kirigami.ScenePosition.y - parent.Kirigami.ScenePosition.y : 0 : Math.round((parent.height - height) / 2)
     width: reach
-    height: Hale.Look.placeHeight
+    height: Hale.Look.upright ? on?.height ?? 0 : Hale.Look.placeHeight
     radius: Math.min(Hale.Look.soft, height / 2)
     color: "transparent"
     border { width: 2; color: Hale.Look.accent }

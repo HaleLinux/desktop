@@ -13,8 +13,8 @@ Rectangle {
     property bool lit: false
     readonly property int inset: 14 + ring.width + 10
 
-    height: Hale.Look.placeHeight
-    radius: Math.min(Hale.Look.soft, height / 2)
+    height: Hale.Look.plain ? Hale.Look.placeHeight : 46
+    radius: Math.min(Hale.Look.button, height / 2)
     color: Hale.Look.over(Hale.Look.sheet, Hale.Look.faint(Hale.Look.text, lit ? 0 : warm ? 0.09 : 0.04))
     border { width: lit ? 2 : 1; color: lit ? Hale.Look.accent : Hale.Look.over(Hale.Look.sheet, Hale.Look.border) }
 

@@ -25,13 +25,13 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: Math.min(Look.soft, height / 2)
+        radius: Math.min(Look.button, height / 2)
         color: area.pressed ? Look.faint(Look.block, 0.86) : Look.block
     }
     Rectangle {
         visible: block.marked
         anchors { fill: parent; margins: -4 }
-        radius: Look.soft === 0 ? 0 : Look.soft + 4
+        radius: Look.button === 0 ? 0 : Math.min(Look.button + 4, height / 2)
         color: "transparent"
         border { width: 2; color: Look.accent }
     }

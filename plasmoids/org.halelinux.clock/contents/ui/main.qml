@@ -37,19 +37,37 @@ PlasmoidItem {
         }
     }
 
-    fullRepresentation: Hale.Word {
-        Accessible.name: Hale.Words.clock + ", " + text
-        weight: Font.Medium
-        tip: Hale.Words.calendar
-        text: Hale.Format.clock(root.now, Hale.Look.strip.clock, Hale.Look.strip.date, Qt.locale())
-        open: root.sheet?.wanted ?? false
-        onTriggered: root.toggle()
+    readonly property var parts: Hale.Format.clockParts(now, Hale.Look.strip.clock, Qt.locale())
+
+    fullRepresentation: Hale.Front {
+        component: Hale.Look.plain || Hale.Look.style === "ada" ? word : face
+        Component {
+            id: word
+            Hale.Word {
+                Accessible.name: Hale.Words.clock + ", " + text
+                weight: Hale.Look.plain ? Font.Medium : Font.DemiBold
+                tip: Hale.Words.calendar
+                text: Hale.Look.plain ? Hale.Format.clock(root.now, Hale.Look.strip.clock, Hale.Look.strip.date, Qt.locale())
+                    : (Hale.Look.strip.date ? root.parts.date + "   " : "") + root.parts.time
+                open: root.sheet?.wanted ?? false
+                onTriggered: root.toggle()
+            }
+        }
+        Component {
+            id: face
+            Face {
+                parts: root.parts
+                open: root.sheet?.wanted ?? false
+                onTriggered: root.toggle()
+            }
+        }
     }
 
     Component {
         id: paper
         Hale.Sheet {
-            stand: Hale.Sheet.Stand.Left
+            stand: Hale.Look.plain ? Hale.Sheet.Stand.Left : Hale.Sheet.Stand.Right
+            low: true
             area: Plasmoid.containment.screenGeometry
             bar: root.bar
             id: standing
@@ -61,11 +79,11 @@ PlasmoidItem {
                 month.forceActiveFocus();
             }
 
-            Month {
+            Hale.Month {
                 id: month
                 anchors { left: parent.left; leftMargin: standing.side; right: parent.right; rightMargin: standing.side; top: parent.top; topMargin: standing.side }
                 now: root.now
-                room: standing.area.height - Hale.Look.stripHeight - 80
+                room: standing.tallest - 64
                 onLeave: standing.close()
             }
         }

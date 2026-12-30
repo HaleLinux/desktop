@@ -16,6 +16,8 @@ Item {
 
     required property PlasmoidItem applet
     property string typed
+    // the applications stand closer together, beside something else
+    property bool close: false
 
     readonly property alias pinned: root.favoritesModel
     readonly property alias often: often
@@ -129,6 +131,24 @@ Item {
             const actions = Array.from(data(index(0, 0), Qt.UserRole + 9) ?? []);
             const page = actions.find(action => action.actionId === "_kicker_jumpListAction" && ["Görünüm", "Look"].includes(action.text));
             return page ? trigger(0, page.actionId, page.actionArgument) : trigger(0, "", null);
+        }
+    }
+
+    // Hale's own window for the settings, if it is there.
+    Kicker.SimpleFavoritesModel {
+        id: settings
+        favorites: ["org.halelinux.settings.desktop"]
+    }
+    readonly property alias settings: settings
+
+    // the files opened last, for a start menu
+    readonly property var recent: lately.item
+    Loader {
+        id: lately
+        active: Hale.Look.style === "pano"
+        sourceComponent: Kicker.RecentUsageModel {
+            shownItems: Kicker.RecentUsageModel.OnlyDocs
+            ordering: 0
         }
     }
 

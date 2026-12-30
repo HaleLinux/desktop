@@ -42,11 +42,28 @@ WallpaperItem {
     Loader {
         anchors.fill: parent
         active: (root.painted || root.coloured) && root.inside
-        sourceComponent: Halo {
+        sourceComponent: root.painted && Hale.Look.style === "tan" ? dial : halo
+    }
+    Component {
+        id: halo
+        Halo {
             day: root.day
             phase: root.phase
             ink: !root.coloured ? (root.day ? Hale.Look.dayRing : Hale.Look.nightRing)
                 : root.lightness(root.tint) > 0.5 ? Hale.Look.darkInk : Hale.Look.lightInk
+        }
+    }
+
+    // Where the light of HaleTan is: see the README of brand. A picture is cut to fill the screen.
+    Component {
+        id: dial
+        Dial {
+            readonly property real wide: width - Hale.Look.rail
+            readonly property real tall: Math.max(height, wide * 9 / 16)
+            day: root.day
+            phase: root.phase
+            centre: Qt.point((Hale.Look.strip.right ? 0 : Hale.Look.rail) + wide / 2, (height - tall) / 2 + tall * 0.418)
+            radius: Math.min(tall * 0.278, wide * 0.4)
         }
     }
 
@@ -56,10 +73,18 @@ WallpaperItem {
 
     Component {
         id: paper
-        Picture {
-            place: root.picture
-            day: root.day
-            onLost: root.broken = true
+        Item {
+            Picture {
+                id: laid
+                // the light of the picture stands in the middle of what the strip leaves free
+                x: Hale.Look.strip.right ? 0 : Hale.Look.rail
+                width: parent.width - Hale.Look.rail
+                height: parent.height
+                place: root.picture
+                day: root.day
+                onLost: root.broken = true
+                onFileChanged: Hale.Skies.lay(Screen.name, file)
+            }
         }
     }
     Component {

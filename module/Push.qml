@@ -34,6 +34,7 @@ Item {
 
     Plate {
         anchors.fill: parent
+        radius: Math.min(Look.button, height / 2)
         warm: push.warm
         solid: push.solid
         on: push.on

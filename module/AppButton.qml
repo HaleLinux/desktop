@@ -5,7 +5,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import org.halelinux.desktop as Hale
 import org.kde.plasma.core as PlasmaCore
 import org.kde.taskmanager as TaskManager
 
@@ -17,6 +16,9 @@ Item {
     required property TaskManager.TasksModel tasks
     // half of the gap to the neighbour also belongs to the button
     property real reach: 7
+    // how far that goes up and down: to the edges of the strip where it stands in a row on it
+    property real tallReach: Look.upright ? reach : (Look.stripHeight - size) / 2
+    property int tipEdge: Look.tipEdge
 
     readonly property bool running: model.IsWindow || model.IsStartup || model.IsGroupParent || false
     readonly property bool active: model.IsActive || false
@@ -29,7 +31,7 @@ Item {
     height: size
 
     Accessible.role: Accessible.Button
-    Accessible.name: running ? title + ", " + Hale.Words.running : title
+    Accessible.name: running ? title + ", " + Words.running : title
     Accessible.onPressAction: button.press()
     activeFocusOnTab: true
     Keys.onReturnPressed: button.press()
@@ -98,37 +100,48 @@ Item {
         }
     }
 
-    Hale.Plate {
+    Plate {
         anchors { fill: parent; margins: -Math.min(5, button.reach - 1) }
+        // the icons of the others are tiles of their own
+        visible: Look.plain || Look.style === "pano"
         warm: area.containsMouse
+        on: button.active && Look.style === "pano"
     }
-    Hale.AppMark {
+    AppMark {
         id: mark
         size: button.size
+        scale: area.pressed ? 0.94 : area.containsMouse && !Look.plain && Look.style !== "pano" ? 1.06 : 1
+        Behavior on scale {
+            enabled: !Look.still
+            NumberAnimation { duration: Look.quick; easing.type: Easing.OutCubic }
+        }
         application: button.model.LauncherUrlWithoutIcon ? String(button.model.LauncherUrlWithoutIcon) : button.model.AppId ?? ""
         icon: button.model.decoration
-        color: button.active || area.containsMouse ? Hale.Look.text : button.running ? Hale.Look.text2 : Hale.Look.text3
+        color: button.active || area.containsMouse ? Look.text : button.running ? Look.text2 : Look.text3
         lively: area.containsMouse
     }
 
+    // a bar on a strip at the bottom, a point where the icon stands free
     Rectangle {
+        readonly property bool point: ["tan", "ada"].includes(Look.style)
         visible: button.running
         anchors.horizontalCenter: parent.horizontalCenter
         // from the middle of the strip, where the icon has its own
-        y: Hale.Look.markY(button.size) - (Hale.Look.stripHeight - button.size) / 2
-        width: 14
-        height: 3
-        radius: 1.5
-        color: button.active || button.calling ? Hale.Look.accent : Hale.Look.text3
+        y: Look.plain ? Look.markY(button.size) - (Look.stripHeight - button.size) / 2
+            : point ? button.size + (Look.upright ? 1 : 5) : button.size + button.tallReach - height
+        width: point ? 5 : Look.plain ? 14 : button.active ? 22 : 10
+        height: point ? 5 : 3
+        radius: height / 2
+        color: button.active || button.calling ? Look.accent : Look.text3
     }
 
     PlasmaCore.ToolTipArea {
-        anchors { fill: parent; leftMargin: -button.reach; rightMargin: -button.reach; topMargin: -(Hale.Look.stripHeight - button.size) / 2; bottomMargin: -(Hale.Look.stripHeight - button.size) / 2 }
+        anchors { fill: parent; leftMargin: -button.reach; rightMargin: -button.reach; topMargin: -button.tallReach; bottomMargin: -button.tallReach }
         mainText: button.title
         subText: button.running && button.model.display !== button.title ? button.model.display : ""
         // the title of a window can be anything
         textFormat: Text.PlainText
-        location: Hale.Look.above ? PlasmaCore.Types.TopEdge : PlasmaCore.Types.BottomEdge
+        location: button.tipEdge
         active: button.visible
         // A menu takes the pointer away while the button is down. Nobody tells the area below that
         // it went up again, and it would neither notice the next click nor the leaving. Switching

@@ -1,10 +1,15 @@
-// The strip at the bottom of a screen, with everything that stands on it.
+// The strip of a screen, with everything that stands on it. Where it stands follows from the desktop of the
+// person, which hale-design writes down for scripts like this one.
 //
 // Used by the first layout of the shell package, by the update script for people who arrive with the
 // stock panel, and by "Add Panel" on the desktop.
 const strip = new Panel("org.halelinux.strip");
-strip.location = "bottom";
-strip.height = 56;
+const look = ConfigFile("halerc", "Look");
+const style = String(look ? look.readEntry("Style") : "");
+const wide = screenGeometry(strip.screen).width;
+const [location, height] = { tan: ["left", wide > 0 && wide < 1400 ? 76 : 244], ada: ["top", 40], pano: ["bottom", 52] }[style] ?? ["bottom", 56];
+strip.location = location;
+strip.height = height;
 strip.alignment = "center";
 strip.lengthMode = "fill";
 strip.hiding = "none";
@@ -53,3 +58,7 @@ if (tray) {
 }
 
 place("org.halelinux.flow", "Meta+A");
+
+if (style === "ada" && !panels().some(panel => panel.type === "org.halelinux.dock")) {
+    loadTemplate("org.halelinux.dock.layout");
+}

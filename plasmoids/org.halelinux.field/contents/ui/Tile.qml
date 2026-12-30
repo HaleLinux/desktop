@@ -17,7 +17,7 @@ Item {
     property Library library: null
     readonly property int size: Hale.Look.lineMarks ? 40 : 48
     readonly property real room: parent?.width ?? 0
-    readonly property int across: Math.max(3, Math.floor(room / Hale.Look.type(130)))
+    readonly property int across: Math.max(3, Math.floor(room / Hale.Look.type(library?.close ? 90 : 130)))
 
     readonly property bool markable: true
     readonly property bool marked: cursor.at === tile
@@ -77,7 +77,7 @@ Item {
         maximumLineCount: 2
         lineHeight: 1
         elide: Text.ElideRight
-        size: 15
+        size: tile.library?.close ? 14 : 15
         color: Hale.Look.text
         text: tile.title
         Accessible.ignored: true

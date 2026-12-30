@@ -1,9 +1,8 @@
 /*
-    The strip: time on the left, the field in the middle, status and the stream on the right.
+    The strip: the same widgets on every desktop of Hale, arranged by its style.
 
-    A containment of its own, because the stock panel lays its widgets out in a row while here the
-    field stays in the exact middle of the screen and the corners stand at a fixed distance from
-    the edges. Its ground is faint, so that the sky goes on behind it.
+    A containment of its own, because the stock panel lays its widgets out in a row while here each
+    desktop has an order of its own, see Level, Rail and Bars.
 */
 pragma ComponentBehavior: Bound
 
@@ -28,17 +27,20 @@ ContainmentItem {
     // only as wide as what stands on it
     readonly property bool compact: Hale.Look.strip.compact
     readonly property bool loose: compact || Hale.Look.strip.floating
-    readonly property int narrow: 2 * (corner + 28 + Math.ceil(Math.max(leftCorner.width, rightCorner.width))) + Math.ceil(middle.width)
+    readonly property int narrow: (arrangement.item as Level)?.narrow ?? area.width
+    readonly property bool upright: Hale.Look.upright
 
     // Where it is on the screen, for the sheets that open beside it.
     readonly property var view: Window.window
     readonly property rect bar: width > 0 && height > 0 && view
         ? Qt.rect(view.x + Kirigami.ScenePosition.x, view.y + Kirigami.ScenePosition.y, width, height) : Qt.rect(0, 0, 0, 0)
 
-    Layout.fillWidth: !compact
-    Layout.minimumWidth: compact ? Math.min(narrow, area.width) : 640
-    Layout.preferredWidth: compact ? Math.min(narrow, area.width) : area.width
-    Layout.preferredHeight: Hale.Look.stripHeight
+    Layout.fillWidth: !compact && !upright
+    Layout.fillHeight: upright
+    Layout.minimumWidth: upright ? -1 : compact ? Math.min(narrow, area.width) : 640
+    Layout.minimumHeight: upright ? 480 : -1
+    Layout.preferredWidth: upright ? -1 : compact ? Math.min(narrow, area.width) : area.width
+    Layout.preferredHeight: upright ? area.height : Hale.Look.stripHeight
 
     // Stock widgets take their colours from here, so status icons match the mood of the strip.
     Kirigami.Theme.inherit: false
@@ -51,12 +53,22 @@ ContainmentItem {
     Kirigami.Theme.positiveTextColor: Hale.Look.green
 
     function placeOf(plugin: string): string {
+        if (!Hale.Look.plain) {
+            return plugin === "org.halelinux.field" ? "left" : "right";
+        }
         return plugin === "org.halelinux.field" ? "middle" : ["org.halelinux.clock", "org.halelinux.panel"].includes(plugin) ? "left" : "right";
     }
 
-    // The status icons and the word for the stream always close the row.
+    // What closes the row, whatever a person added in front of it. Each desktop has its order.
+    readonly property var closing: ({
+        line: ["org.halelinux.panel", "org.kde.plasma.systemtray", "org.halelinux.flow"],
+        tan: ["org.halelinux.panel", "org.halelinux.flow", "org.kde.plasma.systemtray", "org.halelinux.clock"],
+        ada: ["org.kde.plasma.systemtray", "org.halelinux.panel", "org.halelinux.flow", "org.halelinux.clock"],
+        pano: ["org.halelinux.panel", "org.kde.plasma.systemtray", "org.halelinux.clock", "org.halelinux.flow"]
+    })[Hale.Look.style]
+    onClosingChanged: arrange()
     function rank(plugin: string): int {
-        return plugin === "org.halelinux.flow" ? 2 : plugin === "org.halelinux.panel" ? 1 : plugin === "org.kde.plasma.systemtray" ? 1 : 0;
+        return closing.indexOf(plugin);
     }
 
     function arrange(): void {
@@ -83,6 +95,16 @@ ContainmentItem {
     }
     Binding {
         target: Hale.Look
+        property: "rail"
+        value: root.upright ? root.width : 0
+    }
+    Binding {
+        target: Hale.Look
+        property: "slim"
+        value: root.upright && root.width > 0 && root.width < 160
+    }
+    Binding {
+        target: Hale.Look
         property: "above"
         value: Plasmoid.location === PlasmaCore.Types.TopEdge
     }
@@ -95,38 +117,26 @@ ContainmentItem {
         restoreMode: Binding.RestoreNone
     }
 
-    Ground {
+    Loader {
+        id: arrangement
         anchors.fill: parent
-        strip: root
-        loose: root.loose
-        groups: [leftCorner, middle, rightCorner]
+        sourceComponent: ({ line: level, tan: rail, ada: bars, pano: bars })[Hale.Look.style]
+    }
+    Component {
+        id: level
+        Level { strip: root }
+    }
+    Component {
+        id: rail
+        Rail { strip: root }
+    }
+    Component {
+        id: bars
+        Bars { strip: root }
     }
 
     Mark {}
     Reach {}
-
-    Corner {
-        id: leftCorner
-        anchors { left: parent.left; leftMargin: root.corner; top: parent.top }
-        strip: root
-        widgets: root.places.left
-    }
-    Corner {
-        id: middle
-        // in the middle of the screen, whatever stands in the corners
-        readonly property real room: (root.compact ? root.area.width : root.width) - 2 * (root.corner + 24 + Math.max(leftCorner.width, rightCorner.width))
-        x: Math.round((root.width - width) / 2)
-        anchors.top: parent.top
-        strip: root
-        widgets: root.places.middle
-        limit: room
-    }
-    Corner {
-        id: rightCorner
-        anchors { right: parent.right; rightMargin: root.corner; top: parent.top }
-        strip: root
-        widgets: root.places.right
-    }
 
     Keep {
         applets: root.places.left.concat(root.places.middle, root.places.right)

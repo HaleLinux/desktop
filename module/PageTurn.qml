@@ -2,7 +2,6 @@
     One of the two small arrows beside the name of the month.
 */
 import QtQuick
-import org.halelinux.desktop as Hale
 
 Item {
     id: turn
@@ -20,17 +19,17 @@ Item {
     Keys.onReturnPressed: triggered()
     Keys.onSpacePressed: triggered()
 
-    Hale.Plate {
+    Plate {
         anchors.fill: parent
         warm: area.containsMouse
         solid: true
         focused: turn.activeFocus
     }
-    Hale.Glyph {
+    Glyph {
         id: arrow
         anchors.centerIn: parent
         size: 18
-        color: Hale.Look.text2
+        color: Look.text2
     }
     MouseArea {
         id: area

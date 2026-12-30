@@ -1,17 +1,25 @@
 module org.halelinux.desktop
 singleton Fresh 1.0 Fresh.qml
+singleton Fronts 1.0 Fronts.qml
 singleton Look 1.0 Look.qml
 singleton Words 1.0 Words.qml
 singleton Machine 1.0 Machine.qml
 singleton Session 1.0 Session.qml
 singleton Typing 1.0 Typing.qml
 singleton Skies 1.0 Skies.qml
+singleton Works 1.0 Works.qml
+AppButton 1.0 AppButton.qml
 AppMark 1.0 AppMark.qml
+AppMenu 1.0 AppMenu.qml
 Block 1.0 Block.qml
 Copy 1.0 Copy.qml
 Desk 1.0 Desk.qml
+Front 1.0 Front.qml
+Glass 1.0 Glass.qml
 Glyph 1.0 Glyph.qml
 Heading 1.0 Heading.qml
+Month 1.0 Month.qml
+PageTurn 1.0 PageTurn.qml
 RunningLight 1.0 RunningLight.qml
 KeyCap 1.0 KeyCap.qml
 Markdown 1.0 Markdown.qml
@@ -21,6 +29,7 @@ Sheet 1.0 Sheet.qml
 Plate 1.0 Plate.qml
 Push 1.0 Push.qml
 Seat 1.0 Seat.qml
+Sign 1.0 Sign.qml
 SheetPaper 1.0 SheetPaper.qml
 TextAction 1.0 TextAction.qml
 Design 1.0 Design.js

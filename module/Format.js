@@ -145,6 +145,12 @@ function clock(now, kind, withDate, locale) {
     return time + "   " + locale.toString(now, order.startsWith("d") ? "d MMM ddd" : "ddd, MMM d");
 }
 
+// The same for places that show both apart, the date short (30 Ara Çar) and in figures (30.12.2026).
+function clockParts(now, kind, locale) {
+    const [time, date] = clock(now, kind, true, locale).split("   ");
+    return { time: time, date: date, figures: locale.toString(now, locale.dateFormat(1).replace(/y+/, "yyyy")) };
+}
+
 // "devam" or "continue" in front of a question asks for the last chat: "" for neither, "alone" when
 // nothing follows, otherwise "with".
 function onward(text) {

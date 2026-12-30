@@ -18,6 +18,8 @@ Item {
     // measured again on the way.
     property real restX: 0
     onWayChanged: measure()
+    // It is the first line of the paper instead of lying over the closed one.
+    readonly property bool inside: !field.covers
     onMoved: touched()
     readonly property bool request: field.shown === "request"
     // what Memo asks inside the session, or the way to set it up
@@ -29,7 +31,7 @@ Item {
     signal entered
 
     function measure(): void {
-        restX = field.rest.mapToItem(null, 0, 0).x + (field.rest.Window.window?.x ?? field.area.x) - field.place.x;
+        restX = inside || !field.rest ? 0 : field.rest.mapToItem(null, 0, 0).x + (field.rest.Window.window?.x ?? field.area.x) - field.place.x;
     }
 
     function take(): void {
@@ -55,7 +57,7 @@ Item {
         id: pill
         x: Math.round(line.restX)
         anchors.verticalCenter: parent.verticalCenter
-        width: line.field.rest.place.width
+        width: line.inside ? line.width : line.field.rest?.place.width ?? 0
         lit: true
     }
 
@@ -78,7 +80,7 @@ Item {
             visible: input.text === "" && input.preeditText === ""
             elide: Text.ElideRight
             color: line.request && Hale.Session.busy ? Hale.Look.text : Hale.Look.text3
-            text: !line.request ? line.field.cursor.meaning || (line.field.pages.picked && line.field.pages.goesOn ? line.field.pages.aim("") : line.field.rest.hint)
+            text: !line.request ? line.field.cursor.meaning || (line.field.pages.picked && line.field.pages.goesOn ? line.field.pages.aim("") : line.field.hint)
                 : Hale.Session.busy ? Hale.Session.word : Hale.Words.next
             Accessible.ignored: true
         }
@@ -131,11 +133,13 @@ Item {
         }
     }
 
-    Apps {
-        id: apps
-        x: pill.x + pill.width + line.field.rest.gap
+    Loader {
+        active: !line.inside
+        x: pill.x + pill.width + (line.field.rest?.gap ?? 0)
         anchors.verticalCenter: parent.verticalCenter
-        tasks: line.field.tasks
-        most: line.field.rest.most - line.field.rest.gap - pill.width
+        sourceComponent: Apps {
+            tasks: line.field.tasks
+            most: (line.field.rest?.most ?? 0) - (line.field.rest?.gap ?? 0) - pill.width
+        }
     }
 }

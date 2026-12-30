@@ -14,8 +14,14 @@ Hale.Sheet {
 
     required property PlasmoidItem applet
     required property TaskManager.TasksModel tasks
-    // the closed field in the strip
+    // the closed field in the strip, null where it is only a button
     required property Rest rest
+    readonly property string hint: rest?.hint ?? (Hale.Session.present && Hale.Session.configured ? Hale.Words.hint : Hale.Words.hintAlone)
+    stand: ({ tan: Hale.Sheet.Stand.Left, pano: Hale.Sheet.Stand.Left })[Hale.Look.style] ?? Hale.Sheet.Stand.Middle
+    headway: covers ? 0 : side + 46
+    // the month beside the applications, as a start menu has it
+    readonly property bool monthly: Hale.Look.style === "pano" && shown === "start" && area.width > 1000
+    readonly property int beside: monthly ? Hale.Look.type(216) + side : 0
 
     // the results lie over the page while something is typed
     readonly property Pages pages: Pages {
@@ -34,10 +40,10 @@ Hale.Sheet {
 
     // what the page with the applications may take
     readonly property int roomy: Math.max(640, Hale.Look.type(600))
-    paperWidth: Math.min(Math.max(Hale.Look.type(720), doors.implicitWidth + 2 * side), area.width - 48)
-    paperHeight: shown === "index" ? roomy : shown === "results" ? 2 * side + results.taken
+    paperWidth: Math.min(Math.max(Hale.Look.type(Hale.Look.plain ? 720 : 660), doors.implicitWidth + 2 * side), area.width - 48)
+    paperHeight: headway + (shown === "index" ? roomy : shown === "results" ? 2 * side + results.taken
         : listing ? Math.min(roomy, 2 * side + head.height + 8 + (body.item?.implicitHeight ?? 0) + 25 + doors.implicitHeight)
-        : Math.max(200, 2 * side + (body.item?.implicitHeight ?? 0) + (deeds.visible ? deeds.height + 20 : 0))
+        : Math.max(200, 2 * side + (body.item?.implicitHeight ?? 0) + (deeds.visible ? deeds.height + 20 : 0)))
 
     // what Memo asks inside the session, or the way to set it up
     readonly property string main: shown === "setup" && Hale.Session.present && !Hale.Session.configured ? Hale.Words.setUp
@@ -126,6 +132,7 @@ Hale.Sheet {
     readonly property Library library: Library {
         applet: sheet.applet
         typed: sheet.typed
+        close: sheet.monthly
         onRewritten: text => line.text = text
     }
     readonly property Cursor cursor: Cursor {
@@ -145,7 +152,7 @@ Hale.Sheet {
         Item {
             id: head
             visible: sheet.listing && sheet.typed === ""
-            width: parent.width
+            width: parent.width - sheet.beside
             height: visible ? turn.height : 0
             Hale.Heading {
                 anchors.verticalCenter: parent.verticalCenter
@@ -167,7 +174,7 @@ Hale.Sheet {
         Loader {
             id: body
             anchors {
-                left: parent.left; right: parent.right
+                left: parent.left; right: parent.right; rightMargin: sheet.beside
                 top: head.bottom; topMargin: sheet.listing ? 8 : 0
                 bottom: sheet.listing ? rule.top : deeds.visible ? deeds.top : parent.bottom; bottomMargin: sheet.listing ? 12 : 0
             }
@@ -175,6 +182,21 @@ Hale.Sheet {
             sourceComponent: ({ start: start, index: index, request: request, setup: setup })[sheet.pages.at]
         }
 
+        Rectangle {
+            visible: sheet.monthly
+            anchors { right: parent.right; top: parent.top; bottom: rule.top; bottomMargin: 16 }
+            width: sheet.beside - 12
+            radius: Hale.Look.soft
+            color: Hale.Look.faint(Hale.Look.text, 0.05)
+            Loader {
+                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+                active: sheet.monthly
+                sourceComponent: Hale.Month {
+                    small: true
+                    now: new Date()
+                }
+            }
+        }
         Rectangle {
             id: rule
             visible: head.visible
@@ -187,6 +209,7 @@ Hale.Sheet {
             visible: rule.visible
             anchors { left: parent.left; right: parent.right; bottom: parent.bottom }
             cursor: sheet.cursor
+            library: sheet.library
             onLeave: sheet.close()
         }
 
@@ -278,7 +301,7 @@ Hale.Sheet {
 
     foot: Line {
         id: line
-        anchors.fill: parent
+        anchors { fill: parent; leftMargin: sheet.covers ? 0 : sheet.side; rightMargin: anchors.leftMargin; topMargin: anchors.leftMargin }
         field: sheet
         onMoved: (dx, dy) => {
             if (sheet.typed !== "") {

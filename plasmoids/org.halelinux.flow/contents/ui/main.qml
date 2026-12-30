@@ -31,7 +31,7 @@ PlasmoidItem {
         Accessible.name: root.waiting ? text + ", " + Hale.Words.waiting : text
         text: Hale.Words.flow
         // the open ring takes its place while something waits
-        drawing: root.waiting ? "" : "stream"
+        drawing: root.waiting ? "" : Hale.Look.style === "pano" ? "bell" : "stream"
         open: root.sheet?.wanted ?? false
         onTriggered: root.toggle()
 
@@ -48,6 +48,7 @@ PlasmoidItem {
         Hale.Sheet {
             id: standing
             stand: Hale.Sheet.Stand.Right
+            low: true
             area: Plasmoid.containment.screenGeometry
             bar: root.bar
             paperWidth: Math.min(Hale.Look.type(520), area.width * 0.45)
