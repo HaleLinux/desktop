@@ -41,8 +41,9 @@ WallpaperItem {
     }
     Loader {
         anchors.fill: parent
-        active: (root.painted || root.coloured) && root.inside
-        sourceComponent: root.painted && Hale.Look.style === "tan" ? dial : halo
+        // The island of ada and the taskbar of pano tell what Memo does, so nothing is drawn over the picture there.
+        active: (root.painted || root.coloured) && root.inside && ["line", "tan"].includes(Hale.Look.style)
+        sourceComponent: root.dialled ? dial : halo
     }
     Component {
         id: halo
@@ -66,6 +67,9 @@ WallpaperItem {
             radius: Math.min(tall * 0.278, wide * 0.4)
         }
     }
+
+    // The ring of the day belongs into the light of this one picture, and would cover something in another.
+    readonly property bool dialled: painted && Hale.Look.style === "tan" && /\/HaleTan\/?$/.test(String(picture))
 
     function lightness(color: color): real {
         return 0.3 * color.r + 0.59 * color.g + 0.11 * color.b;

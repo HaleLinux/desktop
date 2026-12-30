@@ -2,7 +2,6 @@
     What a right click on an application of the line offers.
 */
 import QtQuick
-import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.taskmanager as TaskManager
 

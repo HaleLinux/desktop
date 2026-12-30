@@ -24,13 +24,18 @@ Item {
     readonly property real thick: Math.max(8, radius * 0.056)
     // on the light of the sky, which has the mood of the picture and not that of the windows
     readonly property color ink: day ? Hale.Look.darkInk : Hale.Look.lightInk
-    readonly property color first: day ? Hale.Look.lightInk : Hale.Look.ring
-    readonly property color last: day ? Hale.Look.lightInk : Hale.Look.red
+    readonly property color first: day ? Qt.tint(Hale.Look.lightInk, Hale.Look.faint(Hale.Look.dayRing, 0.62)) : Hale.Look.ring
+    readonly property color last: day ? Hale.Look.dayRing : Hale.Look.red
     readonly property bool telling: ["working", "waiting", "failed"].includes(phase)
 
     function at(hour: real, far: real): point {
         const angle = hour / 24 * 2 * Math.PI;
         return Qt.point(centre.x - far * Math.sin(angle), centre.y + far * Math.cos(angle));
+    }
+
+    function between(part: real): color {
+        const mix = (from, to) => from + (to - from) * part;
+        return Qt.rgba(mix(first.r, last.r), mix(first.g, last.g), mix(first.b, last.b), mix(first.a, last.a));
     }
 
     PlasmaClock.Clock {
@@ -45,7 +50,7 @@ Item {
         anchors.fill: parent
         preferredRendererType: Shape.CurveRenderer
         ShapePath {
-            strokeColor: Hale.Look.faint(dial.first, dial.day ? 0.42 : 0.22)
+            strokeColor: dial.day ? Hale.Look.faint(Hale.Look.lightInk, 0.55) : Hale.Look.faint(dial.first, 0.22)
             strokeWidth: dial.thick
             fillColor: "transparent"
             PathAngleArc { centerX: dial.centre.x; centerY: dial.centre.y; radiusX: dial.radius; radiusY: dial.radius; startAngle: 0; sweepAngle: 360 }
@@ -63,7 +68,7 @@ Item {
             visible: to > from
             preferredRendererType: Shape.CurveRenderer
             ShapePath {
-                strokeColor: Qt.tint(dial.first, Hale.Look.faint(dial.last, piece.index / 47))
+                strokeColor: dial.between(piece.index / 47)
                 strokeWidth: dial.thick
                 fillColor: "transparent"
                 capStyle: piece.index === 0 ? ShapePath.RoundCap : ShapePath.FlatCap
@@ -122,7 +127,9 @@ Item {
             font.weight: Font.DemiBold
             font.letterSpacing: -dial.radius * 0.018
             color: dial.ink
-            text: dial.parts.time
+            // "PM" is small, so that the hour keeps its size
+            textFormat: Text.StyledText
+            text: dial.parts.time.replace(/\s*([^\d\s:.]+)\s*$/, '<font size="1"> $1</font>')
         }
         Hale.Copy {
             width: parent.width
@@ -131,7 +138,7 @@ Item {
             font.pixelSize: Math.round(Math.max(15, dial.radius * 0.084))
             weight: Font.DemiBold
             color: dial.ink
-            text: Qt.locale().toString(dial.now, Hale.Format.dayMonthPattern(Qt.locale().dateFormat(Locale.LongFormat)) + " dddd")
+            text: Qt.locale().toString(dial.now, Hale.Format.dayPattern(Qt.locale().dateFormat(Locale.LongFormat)))
         }
         Item {
             width: parent.width

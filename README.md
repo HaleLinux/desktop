@@ -6,7 +6,7 @@ screen, the command field, the side panel for talking to Memo, the activity stre
 | directory | becomes | what it is |
 |---|---|---|
 | `module/` | `/usr/lib64/qt6/qml/org/halelinux/desktop/` | colours, words, ring, sheet and the connection to the session, shared by all parts |
-| `plasmoids/` | `/usr/share/plasma/plasmoids/` | the strip and what stands on it: clock, side panel, field, stream |
+| `plasmoids/` | `/usr/share/plasma/plasmoids/` | the strip and what stands on it: clock, side panel, field, stream; the dock of `ada` |
 | `wallpapers/` | `/usr/share/plasma/wallpapers/` | the living sky, the wallpapers of Hale or an own picture, with the ring that shows what Memo is doing |
 | `layout/` | `/usr/share/plasma/` | gives every new user and every new screen this desktop, once |
 | `cmd/hale-field/` | `/usr/libexec/hale-field` | stands where Plasma expects its search window and leads to the field; `--mend` puts back lost parts of the strip |
@@ -31,6 +31,27 @@ theme repository.
 | Meta+A | the stream |
 | Meta+C | the calendar |
 | Meta+Alt+P | the strip; Tab or the arrows go on, Escape leaves |
+
+## The desktops
+
+One set of widgets makes four desktops. `Hale.Look.style` says which one the person has, from the design they chose; the
+contract is in chapter 8 of CONTRACTS.md in `core`.
+
+| | |
+|---|---|
+| `line` | the line at the bottom that Hale had before 1.0 |
+| `tan` | a strip on the left with the works of the person (virtual desktops of KWin), applications, Memo, status and clock; the day as a ring in the sky |
+| `ada` | a bar at the top with menus and the island, a dock at the bottom |
+| `pano` | a taskbar with a start button and a search field, a start menu with recent files and the month |
+
+The strip is the same panel in all of them. `main.qml` of the strip loads `Level`, `Rail` or `Bars` for its arrangement, and
+the widgets load their own face through `Hale.Front`, so changing the desktop loses no widget and needs no new login.
+The island tells what Memo does and what is playing: small at rest, grown for five seconds when something begins, for as
+long as Memo waits, and below the pointer. The glass of `ada` is drawn by `Hale.Glass`, a blurred copy of the wallpaper,
+because a strip without a background of Plasma gets no blur from KWin.
+
+The scenes `styles`, `styles-use` and `styles-new` show the desktops, use what only one of them has, and give each one to
+somebody new.
 
 ## Looks that a person changed
 
