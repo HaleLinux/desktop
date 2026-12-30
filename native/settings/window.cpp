@@ -32,10 +32,13 @@ Window::Window()
 
     // Here and not in QML: they also have to work while the page has the keyboard.
     const auto key = [this](const QKeySequence &keys, const char *what) {
-        connect(new QShortcut(keys, this), &QShortcut::activated, this, [this, what] {
+        const auto shortcut = new QShortcut(keys, this);
+        const auto act = [this, what] {
             m_view->setFocus(Qt::ShortcutFocusReason);
             QMetaObject::invokeMethod(m_view->rootObject(), what);
-        });
+        };
+        connect(shortcut, &QShortcut::activated, this, act);
+        connect(shortcut, &QShortcut::activatedAmbiguously, this, act); // some pages have a search of their own
     };
     connect(m_host, &Host::wantsAway, this, [this](bool back) {
         QMetaObject::invokeMethod(m_view->rootObject(), back ? "back" : "forward");
