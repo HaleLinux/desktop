@@ -1,0 +1,87 @@
+{
+"areas": [
+ {"id": "system", "glyph": "laptop", "colour": "blue", "tr": "Sistem", "en": "System", "atr": "Ekran, ses, bildirimler, güç", "aen": "Display, sound, notifications, power", "pages": [
+  {"id": "kcm_kscreen", "glyph": "monitor", "colour": "blue", "main": true, "tr": "Ekran", "en": "Display", "atr": "Boyut, çözünürlük ve ikinci ekran", "aen": "Size, resolution and a second screen", "words": "monitör monitor resolution ölçek scale parlaklık brightness"},
+  {"id": "kcm_nightlight", "glyph": "moon-warm", "colour": "amber", "tr": "Gece ışığı", "en": "Night light", "atr": "Akşamları daha sıcak renkler", "aen": "Warmer colours in the evening", "words": "mavi ışık blue light"},
+  {"id": "kcm_pulseaudio", "glyph": "speaker-high", "colour": "red", "main": true, "tr": "Ses", "en": "Sound", "atr": "Hoparlör, kulaklık ve mikrofon", "aen": "Speakers, headphones and microphone", "words": "volume ses düzeyi mikrofon hoparlör"},
+  {"id": "kcm_notifications", "glyph": "bell", "colour": "red", "main": true, "tr": "Bildirimler", "en": "Notifications", "atr": "Kim haber verebilir, ne zaman sussun", "aen": "Who may notify you, and when to be quiet", "words": "rahatsız etme do not disturb"},
+  {"id": "kcm_powerdevilprofilesconfig", "glyph": "battery", "colour": "green", "main": true, "tr": "Güç ve uyku", "en": "Power and sleep", "atr": "Ekran ne zaman kapansın, bilgisayar ne zaman uyusun", "aen": "When the screen goes off and the computer sleeps", "words": "pil battery uyku sleep enerji"},
+  {"id": "kcm_kwinoptions", "glyph": "window", "colour": "teal", "tr": "Pencereler", "en": "Windows", "atr": "Pencereler nasıl öne gelsin, taşınsın ve yerleşsin", "aen": "How windows come forward, move and find their place", "words": "odak focus başlık titlebar"},
+  {"id": "kcm_kwintabbox", "glyph": "windows", "colour": "teal", "tr": "Pencereler arası geçiş", "en": "Switching windows", "atr": "Alt+Tab ile gelen liste", "aen": "The list that Alt+Tab shows", "words": "alt tab"},
+  {"id": "kcm_kwin_virtualdesktops", "glyph": "desktops", "colour": "teal", "tr": "Sanal masaüstleri", "en": "Virtual desktops", "atr": "Birden çok masaüstü arasında çalış", "aen": "Work on more than one desktop", "words": "çalışma alanı workspace"},
+  {"id": "kcm_kwinscreenedges", "glyph": "fullscreen", "colour": "teal", "tr": "Ekran kenarları", "en": "Screen edges", "atr": "İmleç köşeye gelince ne olsun", "aen": "What happens when the pointer reaches a corner", "words": "köşe corner"},
+  {"id": "kcm_workspace", "glyph": "pointer", "colour": "grey", "tr": "Tıklama ve kaydırma", "en": "Clicking and scrolling", "atr": "Dosyalar tek mi çift mi tıklamayla açılsın", "aen": "Whether files open with one click or two", "words": "çift tık double click ipucu tooltip"},
+  {"id": "kcm_smserver", "glyph": "power", "colour": "grey", "tr": "Açılış ve kapanış", "en": "Start and shutdown", "atr": "Kapatırken sorulsun mu, açılışta ne geri gelsin", "aen": "Whether to ask before shutting down, and what comes back", "words": "oturum session kapat"},
+  {"id": "kcm_about-distro", "glyph": "information", "colour": "grey", "main": true, "tr": "Bu bilgisayar", "en": "This computer", "atr": "Sürüm, işlemci ve bellek", "aen": "Version, processor and memory", "words": "hakkında about sistem bilgisi ram"}
+ ]},
+ {"id": "devices", "glyph": "bluetooth", "colour": "blue", "tr": "Bluetooth ve cihazlar", "en": "Bluetooth and devices", "atr": "Yazıcı, fare, klavye ve takılanlar", "aen": "Printer, mouse, keyboard and what you plug in", "pages": [
+  {"id": "kcm_bluetooth", "glyph": "bluetooth", "colour": "blue", "main": true, "tr": "Bluetooth", "en": "Bluetooth", "atr": "Kulaklık, fare ya da telefon bağla", "aen": "Connect headphones, a mouse or a phone", "words": "eşleştir pair"},
+  {"id": "kcm_printer_manager", "glyph": "printer", "colour": "grey", "main": true, "tr": "Yazıcılar", "en": "Printers", "atr": "Yazıcı ekle, bekleyen işleri gör", "aen": "Add a printer, see what is waiting", "words": "print tarayıcı"},
+  {"id": "kcm_mouse", "glyph": "mouse", "colour": "grey", "main": true, "tr": "Fare", "en": "Mouse", "atr": "Hız, düğmeler ve kaydırma yönü", "aen": "Speed, buttons and scrolling direction", "words": "imleç pointer kaydırma"},
+  {"id": "kcm_touchpad", "glyph": "touchpad", "colour": "grey", "main": true, "tr": "Dokunmatik yüzey", "en": "Touchpad", "atr": "Dokunarak tıklama, hız ve hareketler", "aen": "Tapping, speed and gestures", "words": "trackpad gesture"},
+  {"id": "kcm_keyboard", "glyph": "keyboard", "colour": "grey", "main": true, "tr": "Klavye", "en": "Keyboard", "atr": "Klavye düzeni ve tuş yinelemesi", "aen": "Layout and how keys repeat", "words": "q f düzen layout num lock"},
+  {"id": "kcm_keys", "glyph": "caps", "colour": "grey", "tr": "Kısayollar", "en": "Shortcuts", "atr": "Hangi tuşlar neyi açsın", "aen": "Which keys open what", "words": "kısayol shortcut tuş"},
+  {"id": "kcm_touchscreen", "glyph": "phone", "colour": "grey", "tr": "Dokunmatik ekran", "en": "Touchscreen", "atr": "Hangi ekran dokunmatik", "aen": "Which screen takes your touch"},
+  {"id": "kcm_kwintouchscreen", "glyph": "seek-forward", "colour": "grey", "tr": "Dokunmatik ekran hareketleri", "en": "Touchscreen gestures", "atr": "Kenardan kaydırınca ne olsun", "aen": "What a swipe from the edge does"},
+  {"id": "kcm_tablet", "glyph": "tablet-pen", "colour": "grey", "tr": "Çizim tableti", "en": "Drawing tablet", "atr": "Kalem, düğmeler ve alan", "aen": "Pen, buttons and area", "words": "wacom"},
+  {"id": "kcm_gamecontroller", "glyph": "gamepad", "colour": "grey", "tr": "Oyun kolu", "en": "Game controller", "atr": "Düğmelerini dene", "aen": "Try its buttons", "words": "joystick gamepad"},
+  {"id": "kcm_device_automounter", "glyph": "drive-usb", "colour": "grey", "tr": "USB diskler", "en": "USB disks", "atr": "Takılınca kendiliğinden açılsın mı", "aen": "Whether they open by themselves", "words": "bağla mount bellek"},
+  {"id": "kcm_solid_actions", "glyph": "plug", "colour": "grey", "tr": "Bir şey takınca", "en": "When you plug something in", "atr": "Kamera, disk ya da telefon takınca önerilenler", "aen": "What is offered for a camera, disk or phone", "words": "aygıt device action"}
+ ]},
+ {"id": "network", "glyph": "wifi-80", "colour": "blue", "tr": "Ağ ve internet", "en": "Network and internet", "atr": "Wi-Fi, kablo ve VPN", "aen": "Wi-Fi, cable and VPN", "pages": [
+  {"id": "kcm_networkmanagement", "glyph": "wifi-80", "colour": "blue", "main": true, "tr": "Wi-Fi ve ağ", "en": "Wi-Fi and network", "atr": "Bağlantıların, şifreleri ve VPN", "aen": "Your connections, their passwords and VPN", "words": "kablosuz wireless vpn ethernet internet şifre"},
+  {"id": "kcm_proxy", "glyph": "server", "colour": "grey", "tr": "Vekil sunucu", "en": "Proxy", "atr": "Okul ya da iş yeri isterse", "aen": "When a school or an office asks for it", "words": "proxy"}
+ ]},
+ {"id": "personal", "glyph": "brush", "colour": "violet", "tr": "Kişiselleştirme", "en": "Personalisation", "atr": "Görünüm, duvar kâğıdı, yazı tipleri", "aen": "Look, wallpaper, fonts", "pages": [
+  {"id": "center:look", "glyph": "palette", "colour": "violet", "main": true, "tr": "Görünüm", "en": "Look", "atr": "Tema, renkler, gece ya da gündüz", "aen": "Theme, colours, night or day", "words": "tema theme koyu dark açık light renk colour simge icon"},
+  {"id": "kcm_wallpaper", "glyph": "page-picture", "colour": "teal", "main": true, "tr": "Duvar kâğıdı", "en": "Wallpaper", "atr": "Arkada duran resim", "aen": "The picture behind everything", "words": "arka plan background resim"},
+  {"id": "kcm_nighttime", "glyph": "day-night", "colour": "amber", "tr": "Gece ve gündüz", "en": "Night and day", "atr": "Gecenin ne zaman başladığı", "aen": "When the night begins", "words": "gün batımı sunset"},
+  {"id": "kcm_fonts", "glyph": "text-cursor", "colour": "grey", "tr": "Yazı tipleri", "en": "Fonts", "atr": "Yazıların tipi ve boyu", "aen": "Which letters, and how large", "words": "yazı büyüklüğü text size"},
+  {"id": "kcm_fontinst", "glyph": "plus", "colour": "grey", "tr": "Yazı tipi ekle", "en": "Add fonts", "atr": "Yüklü yazı tipleri ve yenileri", "aen": "The fonts you have, and new ones"},
+  {"id": "kcm_cursortheme", "glyph": "pointer", "colour": "grey", "tr": "İmleç", "en": "Pointer", "atr": "Biçimi ve büyüklüğü", "aen": "Its shape and size", "words": "ok cursor"},
+  {"id": "kcm_soundtheme", "glyph": "speaker-low", "colour": "red", "tr": "Uyarı sesleri", "en": "Alert sounds", "atr": "Sistemin çıkardığı sesler", "aen": "The sounds the system makes", "words": "sistem sesleri"}
+ ]},
+ {"id": "apps", "glyph": "grid", "colour": "teal", "tr": "Uygulamalar", "en": "Apps", "atr": "Varsayılanlar, açılışta başlayanlar", "aen": "Defaults, and what starts by itself", "pages": [
+  {"id": "kcm_componentchooser", "glyph": "star", "colour": "amber", "main": true, "tr": "Varsayılan uygulamalar", "en": "Default apps", "atr": "Web, posta, müzik ve resimler neyle açılsın", "aen": "What opens the web, mail, music and pictures", "words": "tarayıcı browser öntanımlı"},
+  {"id": "kcm_filetypes", "glyph": "page", "colour": "grey", "tr": "Dosya türleri", "en": "File types", "atr": "Hangi dosya hangi uygulamayla açılsın", "aen": "Which app opens which file", "words": "uzantı extension ilişkilendirme"},
+  {"id": "kcm_autostart", "glyph": "play", "colour": "green", "main": true, "tr": "Açılışta başlayanlar", "en": "Startup apps", "atr": "Bilgisayar açılınca kendiliğinden başlasın", "aen": "Start by themselves with the computer", "words": "otomatik autostart"},
+  {"id": "kcm_webshortcuts", "glyph": "globe", "colour": "grey", "tr": "Web kısaltmaları", "en": "Web shortcuts", "atr": "Aramada “vp: kedi” gibi kısa yollar", "aen": "Short ways to search, such as “wp: cat”"},
+  {"id": "kcm_kwinxwayland", "glyph": "window-new", "colour": "grey", "tr": "Eski uygulamalar", "en": "Older apps", "atr": "Bazıları tuşları ve boyutu başka türlü ister", "aen": "Some need keys and sizes in another way", "words": "x11 xwayland"}
+ ]},
+ {"id": "accounts", "glyph": "users", "colour": "green", "tr": "Hesaplar", "en": "Accounts", "atr": "Sen, diğer kişiler ve çevrim içi hesaplar", "aen": "You, other people and online accounts", "pages": [
+  {"id": "kcm_users", "glyph": "users", "colour": "green", "main": true, "tr": "Kullanıcılar", "en": "People", "atr": "Adın, resmin, şifren ve diğer kişiler", "aen": "Your name, picture and password, and other people", "words": "hesap account parola password kullanıcı user"},
+  {"id": "kcm_kaccounts", "glyph": "globe", "colour": "blue", "tr": "Çevrim içi hesaplar", "en": "Online accounts", "atr": "Dosya ve takvim için bağladıkların", "aen": "What you connected for files and calendars", "words": "nextcloud google"},
+  {"id": "kcm_kwallet", "glyph": "key", "colour": "grey", "tr": "Şifre cüzdanı", "en": "Password wallet", "atr": "Uygulamaların sakladığı şifreler", "aen": "Passwords that apps keep", "words": "kwallet parola"}
+ ]},
+ {"id": "time", "glyph": "history", "colour": "amber", "tr": "Saat ve dil", "en": "Time and language", "atr": "Saat, tarih, dil ve bölge", "aen": "Time, date, language and region", "pages": [
+  {"id": "kcm_clock", "glyph": "history", "colour": "amber", "main": true, "tr": "Tarih ve saat", "en": "Date and time", "atr": "Saat dilimi, saati internetten al", "aen": "Time zone, and the time from the internet", "words": "zaman clock timezone"},
+  {"id": "kcm_regionandlang", "glyph": "translate", "colour": "blue", "main": true, "tr": "Dil ve bölge", "en": "Language and region", "atr": "Programların dili, sayılar ve para birimi", "aen": "Language of programs, numbers and currency", "words": "türkçe english locale"}
+ ]},
+ {"id": "access", "glyph": "person-round", "colour": "blue", "tr": "Erişilebilirlik", "en": "Accessibility", "atr": "Görmeyi, duymayı ve yazmayı kolaylaştır", "aen": "Make seeing, hearing and typing easier", "pages": [
+  {"id": "kcm_access", "glyph": "person-round", "colour": "blue", "main": true, "tr": "Erişilebilirlik", "en": "Accessibility", "atr": "Büyüteç, ekran okuyucu ve tuş yardımı", "aen": "Magnifier, screen reader and help with keys", "words": "engelli zoom büyüteç okuyucu"},
+  {"id": "kcm_virtualkeyboard", "glyph": "keyboard-screen", "colour": "grey", "tr": "Ekran klavyesi", "en": "On-screen keyboard", "atr": "Dokunarak yazmak için", "aen": "For typing by touch"},
+  {"id": "kcm_animations", "glyph": "skip-forward", "colour": "grey", "tr": "Hareketler", "en": "Motion", "atr": "Pencerelerin hareketini yavaşlat ya da kapat", "aen": "Slow the motion of windows down, or stop it", "words": "animasyon animation"}
+ ]},
+ {"id": "privacy", "glyph": "shield", "colour": "green", "tr": "Gizlilik ve güvenlik", "en": "Privacy and security", "atr": "Ekran kilidi, izinler ve arama", "aen": "Screen lock, permissions and search", "pages": [
+  {"id": "kcm_screenlocker", "glyph": "lock", "colour": "grey", "main": true, "tr": "Ekran kilidi", "en": "Screen lock", "atr": "Ne zaman kilitlensin", "aen": "When it locks", "words": "kilit parola lock"},
+  {"id": "kcm_app-permissions", "glyph": "shield-key", "colour": "blue", "main": true, "tr": "Uygulama izinleri", "en": "App permissions", "atr": "Dosya, kamera ve mikrofonu kim kullanabilir", "aen": "Who may use files, camera and microphone", "words": "flatpak izin kamera"},
+  {"id": "kcm_firewall", "glyph": "shield", "colour": "green", "tr": "Güvenlik duvarı", "en": "Firewall", "atr": "Ağdan bu bilgisayara kim ulaşabilir", "aen": "Who can reach this computer from the network", "words": "port"},
+  {"id": "kcm_baloofile", "glyph": "search", "colour": "grey", "tr": "Dosya araması", "en": "File search", "atr": "Aramada hangi klasörler çıksın", "aen": "Which folders searching looks at", "words": "baloo dizin index"},
+  {"id": "kcm_plasmasearch", "glyph": "filter", "colour": "grey", "tr": "Arama sonuçları", "en": "Search results", "atr": "Aramada neler gösterilsin", "aen": "What searching shows"},
+  {"id": "kcm_recentFiles", "glyph": "folder-recent", "colour": "grey", "tr": "Son açtıkların", "en": "Recent files", "atr": "Hatırlansın mı, ne kadar", "aen": "Whether to remember them, and how long", "words": "geçmiş history"}
+ ]},
+ {"id": "updates", "glyph": "update", "colour": "amber", "tr": "Güncelleme", "en": "Updates", "atr": "Hale ve uygulamalar güncel mi", "aen": "Whether Hale and your apps are up to date", "pages": [
+  {"id": "center:updates", "glyph": "update", "colour": "amber", "main": true, "tr": "Güncellemeler", "en": "Updates", "atr": "Hale ve uygulamalar güncel mi", "aen": "Whether Hale and your apps are up to date", "words": "sürüm version yükselt"}
+ ]},
+ {"id": "memo", "glyph": "mark", "colour": "violet", "tr": "Memo", "en": "Memo", "atr": "Yardımcın neyi yapabilir, hangi modeli kullansın", "aen": "What your assistant may do and which model it uses", "pages": [
+  {"id": "center:memo", "glyph": "mark", "colour": "violet", "main": true, "tr": "Memo", "en": "Memo", "atr": "Yardımcın neyi yapabilir, hangi modeli kullansın", "aen": "What your assistant may do and which model it uses", "words": "yardımcı assistant yapay zekâ ai"}
+ ]}
+],
+"rest": {"id": "rest", "glyph": "sliders", "colour": "grey", "tr": "KDE ayrıntıları", "en": "KDE details", "atr": "İnce ayarlar. Çoğu kişinin bunlara ihtiyacı olmaz.", "aen": "Fine adjustments. Most people never need them."},
+"often": ["center:look", "kcm_networkmanagement", "kcm_pulseaudio", "kcm_kscreen", "kcm_bluetooth", "center:updates"],
+"instead": {
+ "kcm_lookandfeel": "center:look", "kcm_kwindecoration": "center:look", "kcm_icons": "center:look", "kcm_splashscreen": "center:look",
+ "kcm_desktoptheme": "center:look", "kcm_style": "center:look", "kcm_colors": "center:look", "kcm_updates": "center:updates"
+},
+"never": ["kcm_landingpage"]
+}

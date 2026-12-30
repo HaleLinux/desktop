@@ -9,10 +9,15 @@ done < <(find . -path ./build -prune -o -type f \( -name '*.cpp' -o -name '*.h' 
 while read -r file; do python3 -I -m json.tool "$file" > /dev/null || { echo "$file is no JSON" >&2; bad=1; }; done < <(find . -path ./build -prune -o -name '*.json' -print)
 ((bad == 0)) || exit 1
 
-for name in KDecoration3 KF6KCMUtils Qt6Quick; do
-    if ! ls -d /usr/lib*/cmake/$name /usr/lib/*/cmake/$name > /dev/null 2>&1 || ! command -v cmake ninja > /dev/null; then
-        echo "native: the headers of Qt and KDE are not here, the frame and the settings were NOT compiled and NOT tested."
-        exit 0
-    fi
+python3 -I tests/table.py settings
+
+missing=
+for name in ECM KDecoration3 KF6Auth KF6DBusAddons KF6KCMUtils KF6WindowSystem Qt6Quick Qt6QuickWidgets; do
+    ls -d /usr/{lib*,lib/*,share}/{cmake/,}"$name" > /dev/null 2>&1 || missing+=" $name"
 done
+for name in c++ cmake ninja; do command -v "$name" > /dev/null || missing+=" $name"; done
+if [[ $missing ]]; then
+    echo "native: the headers of Qt and KDE are not here, the frame and the settings were NOT compiled and NOT tested. Missing:$missing"
+    exit 0
+fi
 make build OUT="$1" JOBS="$2"

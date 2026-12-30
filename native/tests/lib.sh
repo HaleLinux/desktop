@@ -19,6 +19,8 @@ kwin() {
     gdbus call --session -d org.kde.KWin -o /Scripting -m org.kde.kwin.Scripting.unloadScript $id > /dev/null
     sed -n "s/^.*$id //p" /shot/kwin.log
 }
+# From now on "see" tells what a screen reader finds. To be called before the program starts.
+listen() { gdbus call --session -d org.a11y.Bus -o /org/a11y/bus -m org.freedesktop.DBus.Properties.Set org.a11y.Status IsEnabled '<true>' > /dev/null; }
 there() { [[ $(kwin "say(of('$1').length)") == [1-9]* ]]; }
 gone() { ! there "$1"; }
 wait_for() { until_ 60 there "$1" || echo "NOT OK there is no window of $1"; sleep 2; }

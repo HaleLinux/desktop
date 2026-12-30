@@ -12,3 +12,4 @@ include(KDECompilerSettings NO_POLICY_SCOPE)
 add_compile_options(-Wall -Wextra -Werror=return-type)
 
 add_subdirectory(frame)
+add_subdirectory(settings)
