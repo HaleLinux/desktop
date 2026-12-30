@@ -12,12 +12,14 @@ import org.halelinux.desktop as Hale
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
+import org.kde.taskmanager as TaskManager
 
 ContainmentItem {
     id: root
 
     readonly property rect area: Containment.screenGeometry
     readonly property var front: Hale.Fronts.at(Screen.name)
+    readonly property TaskManager.TasksModel tasks: front?.tasks ?? null
     readonly property int count: (apps.count ?? 0) + 2
     readonly property int gap: 12
     // smaller where there are many
@@ -110,9 +112,9 @@ ContainmentItem {
             }
             Repeater {
                 id: apps
-                model: root.front?.tasks ?? null
+                model: root.tasks
                 delegate: Hale.AppButton {
-                    tasks: root.front.tasks
+                    tasks: root.tasks
                     size: root.size
                     reach: root.gap / 2
                     tallReach: root.pad

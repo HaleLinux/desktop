@@ -24,6 +24,11 @@ Item {
     readonly property string track: song ? String(player.track) + String(player.artist ?? "") : ""
 
     readonly property bool grown: telling && (asking || moment.running || hold.running || near.hovered || (big.item?.hovered ?? false))
+    // The window is there from the moment it begins to grow until it is small again.
+    property bool away: false
+    onGrownChanged: if (grown) {
+        away = true;
+    }
     onPhaseChanged: if (working) {
         moment.restart();
     }
@@ -153,7 +158,7 @@ Item {
     // It leaves the bar, so grown it is a window of its own.
     Loader {
         id: big
-        active: island.grown || (item?.growth ?? 0) > 0
+        active: island.away
         sourceComponent: PlasmaCore.Dialog {
             id: sheet
             property alias growth: form.growth
@@ -187,6 +192,9 @@ Item {
                     id: form
                     property real growth: 0
                     readonly property bool wanted: island.grown
+                    onGrowthChanged: if (growth <= 0 && !wanted) {
+                        Qt.callLater(() => island.away = island.grown);
+                    }
                     onWantedChanged: growth = wanted ? 1 : 0
                     Component.onCompleted: growth = wanted ? 1 : 0
                     Behavior on growth {

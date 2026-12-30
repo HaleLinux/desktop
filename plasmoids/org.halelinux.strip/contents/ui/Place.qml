@@ -85,12 +85,19 @@ Item {
         property: "implicitWidth"
         value: place.five * Math.max(1, Math.min(5, place.icons?.["count"] ?? 1))
     }
-    Binding {
-        target: place.icons?.parent ?? null
-        when: place.gathered
-        property: "flow"
-        value: GridLayout.LeftToRight
+    // Its place in the grid of Plasma: behind the icons or below them. Once set it has to be set for the
+    // other desktops as well.
+    function seat(): void {
+        const behind = !upright || gathered;
+        if (arrow && (upright || arrow.Layout.row !== 0)) {
+            arrow.Layout.row = behind ? 0 : 1;
+            arrow.Layout.column = behind ? 1 : 0;
+            arrow.Layout.fillWidth = !behind;
+            arrow.Layout.preferredWidth = behind ? 30 : -1;
+        }
     }
+    onGatheredChanged: seat()
+    onArrowChanged: seat()
 
     Component.onCompleted: {
         attach();

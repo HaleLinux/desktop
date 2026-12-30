@@ -23,10 +23,11 @@ Item {
     }
 
     function go(id: var): void {
-        const message = { service: "org.kde.KWin", path: "/VirtualDesktopManager", iface: "org.freedesktop.DBus.Properties", member: "Set",
-            signature: "(ssv)", arguments: [new DBus.string("org.kde.KWin.VirtualDesktopManager"), new DBus.string("current"),
-                new DBus.variant(new DBus.string(String(id)))] };
-        DBus.SessionBus.asyncCall(message, () => {}, () => {});
+        const at = ids.findIndex(one => String(one) === String(id));
+        if (at >= 0) {
+            DBus.SessionBus.asyncCall({ service: "org.kde.KWin", path: "/KWin", iface: "org.kde.KWin", member: "setCurrentDesktop",
+                signature: "(i)", arguments: [new DBus.int32(at + 1)] }, () => {}, () => {});
+        }
     }
 
     // The new one comes behind the others, and one goes there at once.
