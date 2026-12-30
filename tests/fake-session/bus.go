@@ -21,6 +21,8 @@ type service struct {
 	stage *stage
 	conn  *dbus.Conn
 	props *prop.Properties
+
+	player player
 }
 
 func serve(s *stage) (*dbus.Conn, error) {

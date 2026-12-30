@@ -33,6 +33,16 @@ wear ada top 40
 play Scene waiting; sleep 2.5; shot ada-waiting
 check "the island asks while Memo waits" see is "$(say Göster Show)" button
 play Scene idle; sleep 1.5; shot ada-idle
+# a song shows itself for a moment, goes back to its place and comes again below the pointer
+play Song "Kara Sevda" "Barış Manço"; sleep 2; shot ada-song
+check "the island shows what begins to play" see is "$(say Duraklat Pause)" button
+sleep 5.5; shot ada-song-small
+no() { ! "$@"; }
+check "and becomes small again" no see is "$(say Duraklat Pause)" button
+hands move $((W / 2)) 20 wait 900 move $((W / 2 + 3)) 24 wait 200 & sleep 0.8; shot ada-song-again; wait %% 2>/dev/null
+hands move $((W / 2)) 20 wait 700 move $((W / 2 + 154)) 44 wait 300 click wait 700
+check "its button stops the music" grep -q "player Paused" /logs/fake.log
+play Song "" ""; hands move 300 600 wait 900
 click "$(say "Bütün uygulamalar" "All apps")"
 check "the dock opens the applications" see is "$(say "Komut alanı" "Command field")" text
 shot ada-dock; hands press Escape wait 500
